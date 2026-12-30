@@ -1,0 +1,9 @@
+---
+import { Image } from 'astro:assets';
+import vine from '../assets/img/vine.png';
+const { class: className } = Astro.props;
+---
+
+<div class:list={['vine', className]}>
+  <Image src={vine} alt="" width={1800} densities={[1, 2]} loading="eager" />
+</div>

@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import Vine from '../components/Vine.astro';
+import Tape from '../components/Tape.astro';
+import Photo from '../components/Photo.astro';
+import Collage from '../components/Collage.astro';
+import { Image } from 'astro:assets';
+import { url } from '../site';
+import earth from '../assets/img/treat-the-earth.png';
+import children from '../assets/img/school-children.png';
+import talk from '../assets/img/sustainability-talk.png';
+import clinic from '../assets/img/dental-clinic.png';
+import waste from '../assets/img/plastic-waste.jpg';
+import plasticosis from '../assets/img/plasticosis.jpg';
+import poster from '../assets/img/reusable-pouch-poster.jpg';
+import pouch from '../assets/img/reusable-pouch.jpg';
+import globe from '../assets/img/globe-sculpture.jpg';
+import flowers from '../assets/img/worry-doll-flowers.png';
+import toothbrushes from '../assets/img/bamboo-toothbrushes.jpg';
+---
+
+<Base path="/sustainability">
+  <section class="hero hero-sustainability">
+    <div class="hero-art">
+      <div class="mint">
+        <Image src={earth} alt="A smiling heart-shaped Earth: treat the Earth with kindness" width={400} densities={[1, 1.43]} loading="eager" />
+      </div>
+    </div>
+    <div class="hero-text">
+      <h1>Sustainability</h1>
+      <p>We are committed to reducing healthcare’s environmental footprint. Sustainability in healthcare is not just a goal—it’s a responsibility. Education and awareness are the first steps toward change. By understanding the impact of our choices, we can take action and contribute to a healthier planet, as we must.</p>
+      <Vine />
+    </div>
+  </section>
+
+  <section class="advisor">
+    <div class="wrap mint">
+      <h2>Explore the CanHelp Advisor</h2>
+      <p>Get trusted, eco-friendly dental advice—guiding professionals and patients toward sustainable oral health.</p>
+      <a
+        class="btn green"
+        href="https://chatgpt.com/g/g-67bbd0a1ff4c8191a820831e0f859054-canhelp-dental-advisor"
+        target="_blank">Chat with CanHelp</a
+      >
+    </div>
+  </section>
+
+  <section class="pad">
+    <div class="wrap split environment">
+      <div class="stack">
+        <h2>Healthcare and the environment</h2>
+        <p>Anthropogenic environmental change is having a profound impact on human health. Paradoxically, the healthcare sector is both a responder to and a contributor to this crisis, generating up to 4.6% of total global greenhouse gas emissions annually. At CanHelp Through HealthCare, we’re taking steps to reduce our environmental footprint and lead by example in the industry,</p>
+      </div>
+      <Collage
+        images={[children, talk, clinic]}
+        alts={['Children in school uniform', 'A talk on sustainability in dentistry', 'A volunteer dental clinic at work']}
+      />
+    </div>
+  </section>
+
+  <section class="pad mint impact">
+    <h2 class="wrap">Environmental impact</h2>
+    <article class="wrap">
+      <Photo src={waste} alt="Plastic bottles and other waste on the ground" width={374} />
+      <div class="stack">
+        <h3>Plastic waste</h3>
+        <p>Plastic waste is one of the most significant environmental challenges of our time. We’re committed to doing our part in reducing the 350 million metric tons of plastic waste produced globally each year.</p>
+      </div>
+    </article>
+    <article class="wrap">
+      <div class="stack">
+        <h3>Plasticosis</h3>
+        <p>Plasticosis, a disease affecting birds due to ingestion of plastic waste, is a stark reminder of the impact of plastic pollution. These birds are the ‘canary in the coal mine’ for humanity, warning us of the broader environmental consequences.</p>
+      </div>
+      <Photo src={plasticosis} alt="The remains of a bird, its stomach full of plastic" width={374} />
+    </article>
+  </section>
+
+  <section class="pad">
+    <div class="wrap split halves initiatives">
+      <Collage
+        images={[poster, pouch, globe]}
+        alts={['A poster on the benefits of reusable sterilization pouches', 'A reusable sterilization pouch', 'A rusted metal globe']}
+      />
+      <div class="stack">
+        <h2>Key initiatives</h2>
+        <div class="prose">
+          <p><strong>Protective gear:</strong> We have replaced single-use protective masks and respirators with reusable alternatives, significantly reducing waste. Our sterilization pouches and surgical wraps are also designed for multiple uses, minimizing the environmental footprint of medical procedures.”</p>
+          <p><strong>Recycling plastic waste responsibly:</strong> We ensure that any waste polypropylene products are recycled responsibly. By bringing these materials back to Canada, we ensure they are processed at facilities specifically equipped to handle this type of plastic waste.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad drop">
+    <div class="wrap split-taped">
+      <div class="taped mint center">
+        <Tape />
+        <h2>Education</h2>
+        <p>We acknowledge our initiatives are a “drop in the bucket” with respect to overall plastic waste globally; however, educating those around us, and making people more mindful about their choices is something our small organization can do to help everyone — locally and abroad.</p>
+      </div>
+      <Image class="flowers" src={flowers} alt="" width={436} densities={[1, 2]} />
+    </div>
+  </section>
+
+  <section class="pad">
+    <div class="wrap dentists">
+      <Photo src={toothbrushes} alt="" width={1000} />
+      <h2>What dentists can do</h2>
+      <ul>
+        <li>Provide wood toothbrushes</li>
+        <li>Educate patients on preventative care</li>
+        <li>Source eco-friendly products</li>
+        <li>Advocate for greener solutions</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pad stack-lg center">
+    <h2>Coming soon</h2>
+    <ul class="wrap tiles articles">
+      {
+        ['Article 1', 'Article 2', 'Article 3'].map((article) => (
+          <li>
+            <h3>{article}</h3>
+            <a class="btn" href={url('/')}>Read more</a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="pad mint">
+    <div class="wrap stack center matters">
+      <h2>Every action matters</h2>
+      <p>We all must do our best to mitigate the 350 million metric tons of plastic waste created every year. Small actions add up to big changes. Whether you’re a healthcare professional, an environmental advocate, or someone who cares about the future of our planet, there’s a role for you in achieving sustainable practices. Together, we can make a difference.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import Video from '../components/Video.astro';
+import { Image } from 'astro:assets';
+import { url } from '../site';
+import banner from '../assets/img/blog-banner.png';
+import pin from '../assets/img/push-pin.png';
+import plant from '../assets/img/plant-pot.png';
+import note from '../assets/img/handwritten-note.png';
+import carpeDiem from '../assets/img/carpe-diem.jpg';
+import flowerLeft from '../assets/img/flower-left.png';
+import suitcase from '../assets/img/suitcase.png';
+import duffel from '../assets/img/duffel-bag.png';
+import quote from '../assets/img/margaret-mead-quote.png';
+import friendship from '../assets/img/friendship-plaque.png';
+import integrity from '../assets/img/integrity-plaque.jpg';
+import flowerRight from '../assets/img/flower-right.png';
+
+const reflections = [
+  { title: 'Volunteer reflection', by: 'by Maria Gloria Andrade Lasso', file: 'reflection-maria-gloria-andrade-lasso' },
+  { title: 'Volunteer reflection', by: 'by Trenton MacKenzie-Armes', file: 'reflection-trenton-mackenzie-armes' },
+  { title: 'Volunteer reflection', by: 'by Dr. Midori Yokoyama, PHD, MBA', file: 'reflection-midori-yokoyama' },
+  { title: 'Volunteer reflection', by: 'by Bobbie Dryburgh', file: 'reflection-bobbie-dryburgh' },
+  { title: 'Campaign comments', by: 'by Angelica de Leon Arteaga', file: 'campaign-comments-angelica-de-leon-arteaga' },
+  { title: 'Student reflection', by: 'A life-changing experience', file: 'student-reflection' },
+];
+---
+
+<Base path="/blog">
+  <div class="banner">
+    <Image src={banner} alt="Dr. Laurie Houston" widths={[800, 1440, 2160, 2880].filter((w) => w <= banner.width)} sizes="100vw" loading="eager" />
+  </div>
+
+  <section class="peach letter-page">
+    <div class="keepsakes left">
+      <Image src={plant} alt="" width={187} densities={[1, 2]} />
+      <Image src={note} alt="A handwritten note" width={132} densities={[1, 2]} />
+      <Image src={carpeDiem} alt="A stone reading Carpe Diem" width={164} densities={[1, 2]} />
+      <Image src={flowerLeft} alt="" width={126} densities={[1, 2]} />
+    </div>
+    <article>
+      <Image class="pin" src={pin} alt="" width={63} />
+      <h1>Dearest friends,</h1>
+      <div class="prose">
+        <p>Many of you are aware that I have been engaged in volunteer dental projects internationally since 2012. (I have also been involved with local projects to service the underprivileged in my own area).</p>
+        <p>In the past, I was working with several different charitable organizations. In fact, for a short period, I was actually the Chair of one of these organizations. Unfortunately, I soon found out that proper governance procedures were not being carried out and financial transparency was lacking. There were also ethical considerations in the way in which the work was being delivered which left me troubled. Consequently, I resigned and severed ties with that organization.</p>
+        <p>The average cost of a dental mission to the volunteer with an NGO (non-governmental organization) for places such as Haiti and Guatemala for 7 to 8 days is between $3000 – $3400 CDN. This is a serious deterrent for many individuals who want to provide their professional services to impoverished communities but find the volunteer experience prohibitively expensive. Because I have acquired all the necessary equipment and supplies, and because I handle all the logistics and administration of these trips, I am able to keep the costs to roughly half that amount or less (pre-Covid).</p>
+        <p>As a result of this, I now lead my own projects and continue to do my best to keep the costs down for the volunteers, who I already admire for taking time off work, and time away from their families. The volunteers only pay for their flights, accommodation, food, and on ground transportation. I have purchased three mobile dental units and all the necessary equipment and supplies to perform restorative dentistry (both composite and amalgam fillings), simple and complicated surgical extractions, endodontic treatment (root canal therapy, which is necessary when the nerve system of a tooth has become contaminated), and scalers and an ultrasonic unit for heavy dental cleaning. Some of the items have been generously donated by dental companies, suppliers, and/or friends in the dental community who are aware of my ongoing projects.</p>
+        <p>I believe in treating the individuals I serve with respect and compassion. I therefore feel very strongly about delivering dentistry with instruments that have undergone proper sterilization. I have been incredibly fortunate to have a major Canadian dental company donate three refurbished sterilizers to this end. I do my best to deliver First World dentistry to the Third World countries I serve.</p>
+        <p>I only take small teams with individuals who are committed to the volunteer work on these projects. While we usually have one or two days of rest to actually acquire some background culture from the countries we visit, “voluntourism” is not something I believe in. These experiences can be fulfilling for the volunteers on a personal level. However, the objective remains to deliver healthcare to those in need and health education to create sustainable positive change.</p>
+      </div>
+    </article>
+    <div class="keepsakes right">
+      <div>
+        <Image src={suitcase} alt="" width={190} densities={[1, 2]} />
+        <Image src={duffel} alt="" width={125} densities={[1, 2]} />
+      </div>
+      <Image
+        src={quote}
+        alt="Never doubt that a small group of thoughtful, committed citizens can change the world: it’s the only thing that ever has. Margaret Mead"
+        width={330}
+        densities={[1, 2]}
+      />
+      <Image src={friendship} alt="A plaque about friendship" width={200} densities={[1, 2]} />
+      <Image src={integrity} alt="A plaque about integrity" width={235} densities={[1, 2]} />
+      <Image src={flowerRight} alt="" width={127} densities={[1, 2]} />
+    </div>
+  </section>
+
+  <section class="pad stack-lg center">
+    <h2>Testimonial reflections</h2>
+    <ul class="wrap tiles reflections">
+      {
+        reflections.map(({ title, by, file }) => (
+          <li>
+            <div>
+              <h3>{title}</h3>
+              <p>{by}</p>
+            </div>
+            <a class="pill" href={url(`/files/${file}.pdf`)} target="_blank" aria-label={`Read more: ${title}, ${by}`}>Read more</a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <Video class="full" id="QJqask2F9Tg" title="CanHelp Through Healthcare" />
+</Base>

@@ -1,2 +1,51 @@
 # chthc.org
-CanHelp Through Healthcare
+
+The website of CanHelp Through Healthcare. It is a static site built with [Astro](https://astro.build) and hosted on GitHub Pages.
+
+Preview: https://emilepatry.github.io/chthc.org/
+
+## Change something
+
+Every push to `main` republishes the site.
+
+| To change | Edit |
+| --- | --- |
+| Words on a page | `src/pages/<page>.astro` |
+| Menu, footer, "Everything counts" block | `src/components/Nav.astro`, `Footer.astro`, `SupportCta.astro` |
+| Colours, spacing, fonts | `src/styles/global.css` |
+| Gallery photos | Add or remove files in `src/assets/gallery` |
+| Home page mission photos | Add or remove files in `src/assets/mission-photos` |
+| PDFs (testimonials and reflections) | `public/files` |
+
+Photos appear in filename order. Large originals are fine: the build makes smaller versions for the web.
+
+Small text edits can be made on github.com: open the file, press the pencil, and commit.
+
+## Run it on your computer
+
+Needs Node 22.23.4 or newer.
+
+```sh
+npm install
+npm run dev
+```
+
+## Contact form
+
+Messages go through [Web3Forms](https://web3forms.com), which forwards them to an inbox.
+
+1. Create an access key on web3forms.com with the inbox that should receive messages.
+2. In this repository, open Settings > Secrets and variables > Actions > Variables and add `PUBLIC_WEB3FORMS_KEY` with that key.
+3. Run the "Publish site" workflow again from the Actions tab.
+
+The key is visible in the page source. That is how Web3Forms works, and it can only send messages to your inbox. Until it is set, the form says that it isn't connected.
+
+## Move chthc.org here
+
+Until these steps are done, chthc.org stays on Framer and this site is a preview hidden from search engines.
+
+1. In the same Variables screen, add `PRODUCTION` with the value `true`, then run "Publish site". The github.io address will look broken from this point until step 3 is done.
+2. In Settings > Pages, set the custom domain to `chthc.org`.
+3. At the domain's DNS provider, replace the Framer records with the ones in [GitHub's guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Leave email (MX and TXT) records alone.
+4. Once GitHub has issued the certificate, turn on "Enforce HTTPS" in Settings > Pages.
+5. Check the site and send a test message, then cancel Framer.

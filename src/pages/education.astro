@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import Vine from '../components/Vine.astro';
+import Video from '../components/Video.astro';
+import Photo from '../components/Photo.astro';
+import Collage from '../components/Collage.astro';
+import { Image } from 'astro:assets';
+import { url } from '../site';
+import hero from '../assets/img/education-hero.jpg';
+import collaborative from '../assets/img/collaborative-efforts.jpg';
+import empowering from '../assets/img/empowering-education.jpg';
+import tooth from '../assets/img/tooth-heart.png';
+import sugar from '../assets/img/sugar-impact.jpg';
+import preventive from '../assets/img/preventive-measures.jpg';
+import group from '../assets/img/presentation-group.png';
+import talk from '../assets/img/sustainability-talk.png';
+import audience from '../assets/img/presentation-audience.png';
+---
+
+<Base path="/education">
+  <section class="hero hero-education">
+    <div class="hero-art"><Photo src={hero} alt="A smiling girl holding a school bag" width={688} eager /></div>
+    <div class="hero-text">
+      <h1>Education</h1>
+      <p>Education and information sharing are the cornerstones of the CanHelp Through HealthCare initiative. By sharing our expertise, technologies, and best practices, we aim to create positive change, foster cross-cultural understanding, and establish lasting, equitable oral healthcare solutions in various communities.</p>
+      <Vine />
+    </div>
+  </section>
+
+  <section class="pad efforts">
+    <Video class="wrap" id="FK2QXXAuP88" title="CanHelp Through Healthcare education" cover="sddefault" />
+    <div class="wrap split halves photo-first">
+      <div class="stack">
+        <h2>Collaborative efforts</h2>
+        <p>Our team collaborates with local healthcare professionals, governments, and communities to tailor education and information sharing to the specific oral health needs of the populations we serve. By understanding these needs, we can provide targeted support that leads to meaningful and lasting change.</p>
+      </div>
+      <Photo src={collaborative} alt="A dentist treating a patient with help from a volunteer" width={468} />
+    </div>
+    <div class="wrap split halves">
+      <Photo src={empowering} alt="Local volunteers sitting together outdoors" width={468} />
+      <div class="stack">
+        <h2>Empowering through education</h2>
+        <p>Education empowers local practitioners and community members with knowledge about proper oral hygiene practices and preventive measures. This approach fosters a sustainable impact by building the local capacity to maintain improved oral health over time, reducing dependency on external care and support.</p>
+      </div>
+    </div>
+    <Image class="tooth" src={tooth} alt="" width={342} densities={[1, 2]} />
+  </section>
+
+  <section class="pad peach">
+    <div class="wrap split halves photo-first sugar">
+      <div class="stack">
+        <h2>The impact of sugar consumption</h2>
+        <p>Excessive sugar intake leads to an increased risk of tooth decay and cavities. The sugar feeds harmful bacteria in the mouth, producing acids that erode tooth enamel, resulting in tooth sensitivity, pain, and even tooth loss. Beyond oral health, high sugar consumption is linked to obesity, diabetes, and cardiovascular diseases, which strain healthcare systems and increase the demand for medical resources.</p>
+      </div>
+      <Photo src={sugar} alt="A tooth being treated for decay" width={468} />
+    </div>
+  </section>
+
+  <section class="pad">
+    <div class="wrap split halves">
+      <Photo src={preventive} alt="Two volunteers in protective gear treating a patient" width={468} />
+      <div class="stack">
+        <h2>Preventive measures</h2>
+        <p>Preventive measures, such as reducing sugar intake and maintaining good oral hygiene, are essential to mitigating the adverse effects of sugar on oral and overall health. By promoting these practices, we can reduce the burden on dental resources and support healthier communities.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad peach">
+    <div class="wrap split halves photo-first presentations">
+      <div class="stack">
+        <h2>Presentations</h2>
+        <p class="ink">Please reach out if you are interested in partnering with us.</p>
+        <a class="btn" href={url('/contact')}>Contact us</a>
+      </div>
+      <Collage
+        images={[group, talk, audience]}
+        alts={['Presenters standing together', 'A talk on sustainability in dentistry', 'The audience at a presentation']}
+      />
+    </div>
+  </section>
+</Base>

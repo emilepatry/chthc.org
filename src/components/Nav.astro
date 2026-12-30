@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/img/logo.png';
+import pink from '../assets/img/heart-pink.png';
+import green from '../assets/img/heart-green.png';
+import red from '../assets/img/heart-red.png';
+import purple from '../assets/img/heart-purple.png';
+import orange from '../assets/img/heart-orange.png';
+import { url } from '../site';
+
+const { path } = Astro.props;
+const links = [
+  { href: '/mission', label: 'Mission', heart: pink },
+  { href: '/sustainability', label: 'Sustainability', heart: green },
+  { href: '/education', label: 'Education', heart: red },
+  { href: '/blog', label: 'Blog', heart: purple },
+  { href: '/gallery', label: 'Gallery', heart: orange },
+  { href: '/donate', label: 'Donate', heart: pink, donate: true },
+];
+---
+
+<header class="nav" data-nav>
+  <div class="nav-bar">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+    <a class="nav-logo" href={url('/')} aria-label="CanHelp Through Healthcare, home">
+      <Image src={logo} alt="" width={32} height={32} densities={[1, 2, 3]} loading="eager" />
+      <span>CanHelp Through Healthcare</span>
+    </a>
+  </div>
+  <nav class="nav-links" id="nav-links" aria-label="Main">
+    {
+      links.map(({ href, label, heart, donate }) => (
+        <a href={url(href)} class:list={{ donate }} aria-current={href === path ? 'page' : undefined}>
+          <Image src={heart} alt="" width={32} height={32} fit="cover" densities={[1, 2, 3]} loading="eager" />
+          {label}
+        </a>
+      ))
+    }
+  </nav>
+</header>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]')!;
+  const toggle = nav.querySelector<HTMLButtonElement>('.nav-toggle')!;
+  const set = (open: boolean) => {
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  toggle.addEventListener('click', () => set(!nav.classList.contains('open')));
+  nav.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      set(false);
+      toggle.focus();
+    }
+  });
+</script>

@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Public by design: Web3Forms uses this key to know which inbox to send messages to. See README.
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
+---
+
+<Base path="/contact" closing={false}>
+  <div class="contact">
+    <form action="https://api.web3forms.com/submit" method="post" data-ready={accessKey ? '' : undefined}>
+      <h1>Contact us</h1>
+      <input type="hidden" name="access_key" value={accessKey} />
+      <input type="hidden" name="subject" value="New message from chthc.org" />
+      <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <div class="pair">
+        <label>Name<input type="text" name="name" placeholder="First Last" autocomplete="name" required /></label>
+        <label>Email<input type="email" name="email" placeholder="your@email.com" autocomplete="email" required /></label>
+      </div>
+      <label>
+        Inquiry type
+        <span class="select">
+          <select name="inquiry" required>
+            <option value="" disabled selected>Select</option>
+            <option>General inquiry</option>
+            <option>Presentation</option>
+            <option>Volunteer</option>
+            <option>Donor</option>
+          </select>
+        </span>
+      </label>
+      <label>Message<textarea name="message" placeholder="Add message" required></textarea></label>
+      <button type="submit">Submit</button>
+      <p role="status"></p>
+    </form>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.contact form')!;
+  const button = form.querySelector<HTMLButtonElement>('button')!;
+  const status = form.querySelector<HTMLElement>('[role=status]')!;
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!('ready' in form.dataset)) {
+      status.textContent = 'This is a preview, so the form isn’t connected yet. Nothing was sent.';
+      return;
+    }
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    status.textContent = '';
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      form.reset();
+      button.textContent = 'Thank you';
+    } catch {
+      button.disabled = false;
+      button.textContent = 'Submit';
+      status.textContent = 'Your message didn’t send. Please try again in a moment.';
+    }
+  });
+</script>
