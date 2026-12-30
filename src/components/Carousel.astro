@@ -1,0 +1,165 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+interface Props {
+  images: ImageMetadata[];
+  label: string;
+  /** Widest a slide is shown on a desktop screen, in pixels. */
+  width: number;
+  vertical?: boolean;
+  /** Seconds between slides. Leave out for a carousel that only moves when asked. */
+  every?: number;
+  class?: string;
+}
+const { images, label, width, vertical = false, every, class: className } = Astro.props;
+---
+
+<section
+  class:list={['carousel', className, { vertical }]}
+  aria-roledescription="carousel"
+  aria-label={label}
+  data-every={every}
+>
+  <ul>
+    {
+      images.map((src, i) => (
+        <li aria-hidden={i > 0 ? 'true' : undefined}>
+          <Image
+            {src}
+            alt={`${label}, photo ${i + 1} of ${images.length}`}
+            widths={[400, 800, Math.min(src.width, width * 2)]}
+            sizes={`(min-width: 1200px) ${width}px, 90vw`}
+            loading={i === 0 ? 'eager' : 'lazy'}
+            draggable="false"
+          />
+        </li>
+      ))
+    }
+  </ul>
+  {
+    ['Previous', 'Next'].map((name) => (
+      <button class={`arrow ${name.toLowerCase()}`} type="button" aria-label={name}>
+        <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+          <path
+            d={name === 'Next' ? 'M17.5 12.5 25 20l-7.5 7.5' : 'M22.5 12.5 15 20l7.5 7.5'}
+            fill="none"
+            stroke="#fff"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    ))
+  }
+  <div class="dots">
+    {images.map((_, i) => <button type="button" aria-label={`Go to photo ${i + 1}`} aria-current={i === 0} />)}
+  </div>
+</section>
+
+<script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('.carousel').forEach((root) => {
+    const track = root.querySelector('ul')!;
+    const slides = [...track.children] as HTMLElement[];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.dots button')];
+    const vertical = root.classList.contains('vertical');
+    const count = slides.length;
+    const gap = 10;
+
+    // A copy of the last slide in front and the first at the end lets the loop run without a visible jump.
+    const copy = (slide: HTMLElement) => {
+      const clone = slide.cloneNode(true) as HTMLElement;
+      clone.setAttribute('aria-hidden', 'true');
+      return clone;
+    };
+    track.prepend(copy(slides[count - 1]));
+    track.append(copy(slides[0]));
+
+    let index = 0;
+    const size = () => (vertical ? root.clientHeight : root.clientWidth) + gap;
+    const place = (animate: boolean, offset = 0) => {
+      track.style.transition = animate && !calm.matches ? '' : 'none';
+      const distance = `calc(${-(index + 1)} * (100% + ${gap}px) + ${offset}px)`;
+      track.style.transform = vertical ? `translateY(${distance})` : `translateX(${distance})`;
+    };
+    const mark = () => {
+      const current = (index + count) % count;
+      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
+      slides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== current)));
+      // Load the neighbours early so the next slide is ready.
+      for (const step of [-1, 0, 1]) {
+        slides[(current + step + count) % count].querySelector('img')!.loading = 'eager';
+      }
+    };
+    const settle = () => {
+      if (index < 0 || index >= count) {
+        index = (index + count) % count;
+        place(false);
+        track.getBoundingClientRect();
+      }
+    };
+    const go = (to: number) => {
+      settle();
+      index = to;
+      place(true);
+      mark();
+    };
+    const step = (by: number) => {
+      settle();
+      go(index + by);
+    };
+    track.addEventListener('transitionend', (event) => event.target === track && settle());
+
+    // Autoplay stops while someone is reading, hovering or dragging, and when the carousel is off screen.
+    let visible = false;
+    let busy = false;
+    let timer = 0;
+    const schedule = () => {
+      clearInterval(timer);
+      const every = Number(root.dataset.every);
+      if (every && visible && !busy && !calm.matches) timer = window.setInterval(() => step(1), every * 1000);
+    };
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) mark();
+      schedule();
+    }).observe(root);
+    const hold = (value: boolean) => () => {
+      busy = value;
+      schedule();
+    };
+    root.addEventListener('pointerenter', hold(true));
+    root.addEventListener('pointerleave', hold(false));
+    root.addEventListener('focusin', hold(true));
+    root.addEventListener('focusout', hold(false));
+
+    root.querySelector('.previous')!.addEventListener('click', () => step(-1));
+    root.querySelector('.next')!.addEventListener('click', () => step(1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
+
+    let start: number | null = null;
+    const at = (event: PointerEvent) => (vertical ? event.clientY : event.clientX);
+    track.addEventListener('pointerdown', (event) => {
+      // Vertical carousels leave touch alone so the page can still scroll.
+      if (event.button || (vertical && event.pointerType === 'touch')) return;
+      settle();
+      start = at(event);
+      track.setPointerCapture(event.pointerId);
+    });
+    track.addEventListener('pointermove', (event) => start !== null && place(false, at(event) - start));
+    const release = (event: PointerEvent) => {
+      if (start === null) return;
+      const moved = event.type === 'pointercancel' ? 0 : at(event) - start;
+      start = null;
+      track.getBoundingClientRect();
+      if (Math.abs(moved) > Math.min(80, size() / 4)) step(moved < 0 ? 1 : -1);
+      else place(true);
+    };
+    track.addEventListener('pointerup', release);
+    track.addEventListener('pointercancel', release);
+
+    place(false);
+  });
+</script>

@@ -1,0 +1,12 @@
+---
+import { url } from '../site';
+const { underline } = Astro.props;
+---
+
+<footer class:list={['footer', { underline }]}>
+  <p>CanHelp Through Healthcare</p>
+  <nav aria-label="Footer">
+    <a href={url('/contact')}>Contact</a>
+    <a href={url('/donate')}>Donate</a>
+  </nav>
+</footer>

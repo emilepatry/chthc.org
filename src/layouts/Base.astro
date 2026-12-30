@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import logo from '../assets/img/logo.png';
+import { getImage } from 'astro:assets';
+import Nav from '../components/Nav.astro';
+import SupportCta from '../components/SupportCta.astro';
+import Footer from '../components/Footer.astro';
+import { production, url } from '../site';
+
+interface Props {
+  path: string;
+  /** Shows the "Everything counts" block and the footer. */
+  closing?: boolean;
+}
+const { path, closing = true } = Astro.props;
+const title = 'CanHelp Through Healthcare';
+const description =
+  'Founded in 2019 by Dr. Laurie Houston, DDS, CanHelp Through Healthcare delivers essential dental care and healthcare education to underserved communities worldwide.';
+const canonical = `https://chthc.org${path}`;
+const icon = await getImage({ src: logo, width: 64, format: 'png' });
+const touchIcon = await getImage({ src: logo, width: 180, format: 'png' });
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={production ? 'max-image-preview:large' : 'noindex'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/png" href={icon.src} />
+    <link rel="apple-touch-icon" href={touchIcon.src} />
+    <link rel="preload" as="font" type="font/woff2" href={url('/fonts/rubik-var.woff2')} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={url('/fonts/quando-400.woff2')} crossorigin />
+    <Fragment
+      set:html={`<style>${[
+        ['Quando', 'normal', '400', 'quando-400'],
+        ['Rubik', 'normal', '300 900', 'rubik-var'],
+        ['Rubik', 'italic', '300 900', 'rubik-italic-var'],
+        ['Inter', 'normal', '400', 'inter-400'],
+        ['Inter', 'normal', '500', 'inter-500'],
+        ['Inter', 'normal', '600', 'inter-600'],
+      ]
+        .map(
+          ([family, style, weight, file]) =>
+            `@font-face{font-family:${family};font-style:${style};font-weight:${weight};font-display:swap;src:url(${url(`/fonts/${file}.woff2`)}) format('woff2')}`,
+        )
+        .join('')}</style>`}
+    />
+  </head>
+  <body>
+    <Nav path={path} />
+    <main>
+      <slot />
+      {closing && <SupportCta page={path.slice(1) || 'home'} />}
+    </main>
+    {closing && <Footer underline={path !== '/'} />}
+  </body>
+</html>

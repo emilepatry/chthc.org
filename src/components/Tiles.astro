@@ -1,0 +1,7 @@
+---
+const { items, class: className } = Astro.props;
+---
+
+<ul class:list={['tiles', className]}>
+  {items.map((item: string) => <li>{item}</li>)}
+</ul>

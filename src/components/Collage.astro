@@ -1,0 +1,13 @@
+---
+import type { ImageMetadata } from 'astro';
+import Photo from './Photo.astro';
+interface Props {
+  images: ImageMetadata[];
+  alts: string[];
+}
+const { images, alts } = Astro.props;
+---
+
+<div class="collage">
+  {images.map((src, i) => <Photo src={src} alt={alts[i]} width={245} />)}
+</div>

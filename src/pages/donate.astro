@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { Image } from 'astro:assets';
+import { canadaHelps } from '../site';
+import hero from '../assets/img/donate-hero.jpg';
+import logo from '../assets/img/canadahelps.png';
+import washi from '../assets/img/washi-paper.png';
+import piggy from '../assets/img/piggy-bank.png';
+---
+
+<Base path="/donate" closing={false}>
+  <section class="hero hero-donate">
+    <div class="hero-art"><Photo src={hero} alt="Volunteers cheering with their arms raised" width={688} eager /></div>
+    <div class="hero-text">
+      <div class="donate-title">
+        <h1>Donate</h1>
+        <Image src={logo} alt="CanadaHelps.org" width={73} densities={[1, 2, 3]} />
+      </div>
+      <p>We ask that you donate through our charity profile page on the CanadaHelps.org platform to help us remain cost-effective and minimize online processing fees.</p>
+      <a class="btn" href={canadaHelps} target="_blank">Donate at CanadaHelps.org</a>
+      <div class="registration">
+        <strong>CRA registered</strong>
+        <dl>
+          <div><dt>Name</dt><dd>CanHelp Through Healthcare</dd></div>
+          <div><dt>Business no.</dt><dd>759986672RR0001</dd></div>
+        </dl>
+      </div>
+      <p class="faint small">The CanadaHelps platform charges a processing fee for each transaction. 3.75% on each one-time donation and 3.5% on monthly donations.<br />Other donation payment options, like cheques and e-transfers, are available. Please do not hesitate to contact us if you have any questions.</p>
+    </div>
+  </section>
+
+  <section class="gratitude">
+    <div class="stack">
+      <h2>Thank you for your support!</h2>
+      <div class="prose">
+        <p>Every contribution matters and is appreciated.</p>
+        <p>Thank you, sincerely,<br />The CanHelp Through Healthcare Team and Board</p>
+      </div>
+    </div>
+    <div class="piggy">
+      <Image class="washi" src={washi} alt="" width={836} densities={[1, 2]} />
+      <Image class="bank" src={piggy} alt="A glass piggy bank full of coins" width={244} densities={[1, 2]} />
+    </div>
+  </section>
+</Base>

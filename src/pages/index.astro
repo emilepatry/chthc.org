@@ -1,0 +1,236 @@
+---
+import Base from '../layouts/Base.astro';
+import Vine from '../components/Vine.astro';
+import Tape from '../components/Tape.astro';
+import Video from '../components/Video.astro';
+import Photo from '../components/Photo.astro';
+import Collage from '../components/Collage.astro';
+import Carousel from '../components/Carousel.astro';
+import { Image } from 'astro:assets';
+import { url } from '../site';
+import { photos } from '../photos';
+import red from '../assets/img/value-heart-red.png';
+import green from '../assets/img/value-heart-green.png';
+import orange from '../assets/img/value-heart-orange.png';
+import pink from '../assets/img/value-heart-pink.png';
+import purple from '../assets/img/value-heart-purple.png';
+import flowers from '../assets/img/worry-doll-flowers.png';
+import children from '../assets/img/school-children.png';
+import talk from '../assets/img/sustainability-talk.png';
+import clinic from '../assets/img/dental-clinic.png';
+import envelope from '../assets/img/testimonial-envelope.png';
+import safety from '../assets/img/safety-heart-hands.jpg';
+import clinicalResearch from '../assets/sponsors/clinical-research-associates.png';
+import dentalEcoBibs from '../assets/sponsors/dental-eco-bibs.png';
+import henrySchein from '../assets/sponsors/henry-schein.png';
+import redCircle from '../assets/sponsors/red-circle.png';
+import lloydHoffman from '../assets/sponsors/dr-lloyd-hoffman.jpg';
+import imageDental from '../assets/sponsors/image-dental-laboratory.png';
+import toothFairy from '../assets/sponsors/tooth-fairy-foundation.png';
+import dentsplySirona from '../assets/sponsors/dentsply-sirona.png';
+import sinclair from '../assets/sponsors/sinclair.jpg';
+import larrSales from '../assets/sponsors/larr-sales.png';
+import surgicalRoom from '../assets/sponsors/surgical-room.png';
+import oralB from '../assets/sponsors/oral-b.png';
+import micrylium from '../assets/sponsors/micrylium.jpg';
+
+const values = [
+  ['Luck', red],
+  ['Ingenuity', green],
+  ['Friendship', orange],
+  ['Carpe Diem', pink],
+  ['Patience', green],
+  ['Adventure', purple],
+  ['Gratitude'],
+] as const;
+
+const recentMissions = [
+  {
+    place: 'Mexico 🇲🇽',
+    text: 'Organized by the local Rotary Club and known as the <em>Make a Smile Happy / Mi Alegre Sonrisa Huatulqueña</em> campaign, this project focused on providing dental care to the local community in Huatulco. The team worked to deliver essential dental treatments and improve oral health outcomes for underserved populations in the region.',
+  },
+  {
+    place: 'Dominican Republic 🇩🇴',
+    text: 'This 2026 dental mission trip involved a team dedicated to providing comprehensive dental services to residents in Pancho Mateo. During the week-long trip, the team addressed immediate dental needs and provided preventative care to help support the long-term oral health of the community.',
+  },
+  {
+    place: 'Kenya 🇰🇪',
+    text: 'Dr. Houston and team collaborated with Josephine Suleiman, the Founder and CEO of Olivelink Healthcare. Olivelink is an organization in Kenya that provides primary healthcare to low-income families within Kenya’s most vulnerable communities.',
+  },
+  {
+    place: 'Dominican Republic 🇩🇴',
+    text: 'From Jan 22nd to Jan 29th/2025, a small CanHelp team returned to the partnered the Dominican Republic. It was a productive and impactful few days. Thank you to everyone who contributed and supported this initiative.',
+  },
+];
+
+const sponsors = [
+  { src: clinicalResearch, name: 'Clinical Research Associates, Inc.', width: 376, height: 64 },
+  { src: dentalEcoBibs, name: 'DentalEcoBibs', width: 356, height: 64 },
+  { src: henrySchein, name: 'Henry Schein', width: 363, height: 64 },
+  { src: redCircle, name: 'Sponsor logo', width: 64, height: 64 },
+  { src: lloydHoffman, name: 'Dr. Lloyd Hoffman, periodontist', width: 207, height: 64, rounded: true },
+  { src: imageDental, name: 'Image Dental Laboratory', width: 174, height: 64 },
+  { src: toothFairy, name: 'The Tooth Fairy Children’s Foundation', width: 158, height: 103 },
+  { src: dentsplySirona, name: 'Dentsply Sirona', width: 227, height: 64 },
+  { src: sinclair, name: 'Sinclair Dental', width: 204, height: 64 },
+  { src: larrSales, name: 'Larr Sales Inc.', width: 482, height: 64, rounded: true },
+  { src: surgicalRoom, name: 'Surgical Room', width: 192, height: 64 },
+  { src: oralB, name: 'Oral-B', width: 193, height: 64 },
+  { src: micrylium, name: 'Micrylium', width: 267, height: 64 },
+];
+---
+
+<Base path="/">
+  <section class="hero hero-home">
+    <div class="hero-art"><Video id="aYZkVrY2U6g" title="CanHelp Through Healthcare" /></div>
+    <div class="hero-text">
+      <h1>Restoring health and self-esteem</h1>
+      <p>Founded in 2019 by Dr. Laurie Houston, DDS, CanHelp Through Healthcare delivers essential dental care and healthcare education to underserved communities worldwide.</p>
+      <div class="buttons">
+        <a class="btn soft" href={url('/contact')}>Contact</a>
+        <a class="btn" href={url('/donate')}>Donate</a>
+      </div>
+      <Vine />
+    </div>
+  </section>
+
+  <section class="values pad">
+    <ul class="wrap">
+      {
+        values.map(([name, heart]) => (
+          <>
+            <li>{name}</li>
+            {heart && <li aria-hidden="true"><Image src={heart} alt="" width={25} height={24} densities={[1, 2, 3]} /></li>}
+          </>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="stats">
+    <p>Approximately</p>
+    <p class="amount">$800,000</p>
+    <p class="detail">of free dental care to communities in need in developing countries.</p>
+  </section>
+
+  <section class="pad about">
+    <div class="wrap split-taped">
+      <div class="taped">
+        <Tape />
+        <h2>About us</h2>
+        <p>CanHelp Through Healthcare is committed to providing dental and basic healthcare services to underserved communities globally. We strive to restore oral health, self-esteem, and promote sustainable healthcare practices.</p>
+        <a class="btn" href={url('/mission')}>Learn more</a>
+      </div>
+      <Image class="flowers" src={flowers} alt="" width={393} densities={[1, 2]} />
+    </div>
+  </section>
+
+  <section class="pad peach">
+    <div class="wrap split home-education">
+      <Collage
+        images={[children, talk, clinic]}
+        alts={['Children in school uniform', 'A talk on sustainability in dentistry', 'A volunteer dental clinic at work']}
+      />
+      <div class="stack inset">
+        <h2>Education</h2>
+        <p>We can instill positive change, promote cross-cultural understanding, and establish lasting, equitable oral healthcare solutions in various communities by sharing expertise, technologies, and best practices.</p>
+        <a class="btn" href={url('/education')}>Learn more</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad missions">
+    <div class="wrap stack-lg">
+      <h2>Upcoming missions</h2>
+      <article class="card">
+        <h3>Stay Tuned!</h3>
+        <p>Please contact Dr. Houston. Some missions may be in the works, but not yet reflected on the website.</p>
+      </article>
+    </div>
+    <div class="wrap stack-lg">
+      <h2>Recent missions</h2>
+      {
+        recentMissions.map(({ place, text }) => (
+          <article class="card">
+            <h3>{place}</h3>
+            <p set:html={text} />
+          </article>
+        ))
+      }
+    </div>
+    <Carousel class="mission-photos wrap" label="Mission photos" images={photos.mission} width={1000} every={4} />
+  </section>
+
+  <section class="sponsors">
+    <h2>Thank you to our sponsors</h2>
+    <ul class="wrap">
+      {
+        sponsors.map(({ src, name, width, height, rounded }) => (
+          <li>
+            <Image
+              {src}
+              alt={name}
+              width={Math.min(width * 2, src.width)}
+              style={`width:${width}px;aspect-ratio:${width}/${height}`}
+              class:list={{ rounded }}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="thanks wrap">
+    <Carousel vertical label="Thank you, Surgical Room" images={photos.thanksLeft} width={463} />
+    <Carousel vertical label="Thank you, Larr Sales" images={photos.thanksRight} width={463} />
+  </section>
+
+  <section class="pad">
+    <div class="wrap taped letter">
+      <Tape />
+      <Image src={envelope} alt="An envelope holding a letter from Dr. LouAnn Visconti" width={338} densities={[1, 2]} />
+      <div>
+        <blockquote>"I will carry with me and cherish a feeling that I was a part of something much bigger than all of us!"</blockquote>
+        <p>—Dr. LouAnn Visconti</p>
+        <a class="pill" href={url('/files/testimonial-louann-visconti.jpg')} target="_blank">Read testimonial</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad peach">
+    <div class="wrap split volunteer">
+      <div class="stack">
+        <h2>Volunteer testimonial</h2>
+        <div class="prose">
+          <p>“Exciting, rewarding, fulfilling are all words that come to mind to describe my volunteer opportunity. Laurie was an inspiring, reliable, and passionate leader that made for an amazingly memorable experience!”</p>
+          <p>—Yvonne</p>
+        </div>
+      </div>
+      <iframe
+        class="video"
+        title="Volunteer testimonial from Yvonne"
+        loading="lazy"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin"
+        src="https://www.youtube.com/embed/zMqQRkg_SpI?iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=1&mute=1&loop=1&playlist=zMqQRkg_SpI"
+      ></iframe>
+    </div>
+  </section>
+
+  <section class="pad">
+    <div class="wrap split-taped safety">
+      <div class="taped">
+        <Tape />
+        <h2>Safety measures</h2>
+        <div class="prose">
+          <p>
+            CanHelp Through Healthcare believes strongly in taking preventative measures to ensure the safety of patients and volunteers. Covid-19 has left devastating long-term impacts on many communities that need our help. We appreciate everyone’s support in maintaining a safe environment as we work together to share knowledge and restore health.<br /><br />Love to All,
+          </p>
+          <p>CanHelp Through HealthCare</p>
+        </div>
+        <a class="btn" href={url('/contact')}>Contact</a>
+      </div>
+      <Photo src={safety} alt="A volunteer in protective gear making a heart with gloved hands" width={436} />
+    </div>
+  </section>
+</Base>

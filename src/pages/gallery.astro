@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import { photos } from '../photos';
+---
+
+<Base path="/gallery" closing={false}>
+  <h1 class="sr-only">Gallery</h1>
+  <ul class="gallery">
+    {
+      photos.gallery.map((src, i) => (
+        <li>
+          <Image
+            {src}
+            alt={`CanHelp mission photo ${i + 1}`}
+            widths={[Math.min(480, src.width), Math.min(1000, src.width)]}
+            sizes="(min-width: 810px) 240px, 100vw"
+            loading={i < 8 ? 'eager' : 'lazy'}
+          />
+        </li>
+      ))
+    }
+  </ul>
+</Base>

@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import hummingbird from '../assets/img/hummingbird.png';
+import { url } from '../site';
+const { page } = Astro.props;
+---
+
+<section class:list={['support pad', page]}>
+  <Image src={hummingbird} alt="" width={210} densities={[1, 2]} />
+  <div>
+    <h2 class="h1">Everything counts</h2>
+    <p>
+      Your support makes a difference. Every action helps us move closer to our mission. Together, we can create a
+      lasting impact.
+    </p>
+    <div class="buttons">
+      <a class="btn soft dark" href={url('/contact')}>Contact</a>
+      <a class="btn" href={url('/donate')}>Donate</a>
+    </div>
+  </div>
+</section>
