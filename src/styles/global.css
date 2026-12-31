@@ -14,7 +14,11 @@
   --heading: #1b1b1b;
   --ink: #252525;
   --text: #4f4f4f;
-  --pad: 64px;
+  /* Space above and below a section, and at the sides of the page. */
+  --section: 96px;
+  --gutter: 64px;
+  /* Longest comfortable line of text. */
+  --measure: 66ch;
   --inset: 40px 64px;
 }
 
@@ -115,8 +119,13 @@ blockquote {
 }
 
 /* Layout */
-.pad {
-  padding: var(--pad);
+.pad,
+.advisor {
+  padding: var(--section) var(--gutter);
+}
+/* Two sections on the same white share one gap instead of adding theirs up. */
+:is(.pad, .advisor):not(.peach, .mint) + .pad:not(.peach, .mint) {
+  padding-top: 0;
 }
 .wrap {
   width: 100%;
@@ -134,6 +143,13 @@ blockquote {
 }
 .stack > .btn {
   align-self: flex-start;
+}
+/* A button is a step away from the words, not another line of them. */
+:is(.stack, .taped, .hero-text) > :is(.btn, .buttons) {
+  margin-top: 8px;
+}
+:is(.card, .bio, .impact, .hero-text) p {
+  max-width: var(--measure);
 }
 .peach {
   background: var(--peach);
@@ -167,8 +183,8 @@ blockquote {
   white-space: nowrap;
 }
 .btn {
-  padding: 12px 16px;
-  border-radius: 8px;
+  padding: 12px 22px;
+  border-radius: 12px;
 }
 .btn.soft {
   background: var(--pink-soft);
@@ -207,8 +223,8 @@ blockquote {
 .nav-logo {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 10px 0 10px 10px;
+  gap: 8px;
+  padding: 10px 0;
   color: var(--heading);
   font-weight: 500;
   font-size: 20px;
@@ -225,9 +241,9 @@ blockquote {
 .nav-links a {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 12px 16px;
-  border-radius: 8px;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
 }
 .nav-links .donate {
   margin-left: 16px;
@@ -280,7 +296,7 @@ blockquote {
   justify-content: center;
   gap: 16px;
   min-width: 0;
-  padding: 32px;
+  padding: 32px 64px;
 }
 .tablet-only {
   display: none;
@@ -355,6 +371,14 @@ blockquote {
   transform: translateY(calc(-50% + 3px));
 }
 
+/* On the home page the flowers grow out of the coloured band below. */
+.split-taped.planted > .flowers {
+  top: auto;
+  /* 6px deeper, because the drawing has a little empty space under the stems. */
+  bottom: calc(-6px - var(--section));
+  transform: none;
+}
+
 /* Three-photo groups */
 .collage {
   display: grid;
@@ -385,8 +409,8 @@ blockquote {
   align-items: center;
   justify-content: center;
   gap: 24px;
-  min-height: 206px;
-  padding: 32px;
+  min-height: 152px;
+  padding: 28px 32px;
   border-radius: 32px;
   background: var(--peach);
   color: var(--ink);
@@ -527,12 +551,15 @@ blockquote {
 }
 
 /* Home */
+.values.pad {
+  padding-block: 72px 0;
+}
 .values ul {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 16px 18px;
   color: rgb(38 38 38 / 0.7);
   font-size: 20px;
   line-height: 32px;
@@ -542,8 +569,7 @@ blockquote {
   grid-template-columns: repeat(3, 320px);
   align-items: center;
   justify-content: center;
-  padding: 80px 20px;
-  background: #fff;
+  padding: 72px 20px 0;
   color: #999;
   font-size: 22px;
   line-height: 1;
@@ -561,7 +587,7 @@ blockquote {
 .missions {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 64px;
 }
 .card {
   display: flex;
@@ -576,7 +602,7 @@ blockquote {
   border-radius: 32px;
 }
 .sponsors {
-  padding: 80px;
+  padding: 0 var(--gutter) 72px;
   text-align: center;
 }
 .sponsors ul {
@@ -584,8 +610,12 @@ blockquote {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 32px;
-  margin-top: 48px;
+  gap: 40px 56px;
+  margin-top: 40px;
+}
+/* Logos with a white box blend into the page. */
+.sponsors img {
+  mix-blend-mode: multiply;
 }
 .sponsors .rounded {
   border-radius: 8px;
@@ -593,11 +623,12 @@ blockquote {
 .thanks {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  padding: 32px;
+  gap: 24px;
+  width: min(1000px, 100% - 2 * var(--gutter));
 }
 .thanks .carousel {
   aspect-ratio: 1;
+  border-radius: 32px;
 }
 .letter {
   flex-direction: row;
@@ -640,10 +671,10 @@ blockquote {
 .objectives {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 64px;
 }
 .quote-frame {
-  padding: 64px 0;
+  padding: 40px 0 16px;
 }
 .quote {
   flex-direction: row;
@@ -661,7 +692,7 @@ blockquote {
 }
 .videos {
   display: grid;
-  gap: 10px;
+  gap: 12px;
   color: var(--ink);
   text-align: center;
 }
@@ -672,13 +703,25 @@ blockquote {
 .videos > div:last-child {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 14px;
+  gap: 24px;
+}
+.videos > p + .video + p {
+  margin-top: 28px;
+}
+/* The heading belongs to the card under it, so it sits closer to that than to the vine. */
+.team-title {
+  padding: 72px var(--gutter);
+}
+.team-title + .pad {
+  padding-top: 0;
 }
 .board {
   display: flex;
   flex-direction: column;
-  gap: 60px;
+  gap: 32px;
+}
+.board .halves {
+  margin-bottom: 32px;
 }
 .board .halves > img {
   height: 360px;
@@ -686,7 +729,7 @@ blockquote {
 .bio {
   display: grid;
   grid-template-columns: 374px 1fr;
-  gap: 64px;
+  gap: 48px;
   align-items: center;
   padding: 32px;
   border-radius: 40px;
@@ -695,20 +738,17 @@ blockquote {
 .bio img {
   width: 100%;
   height: 275px;
-  border-radius: 32px;
+  border-radius: 12px;
 }
 
 /* Sustainability */
-.advisor {
-  padding: 32px;
-}
 .advisor .wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
   padding: 64px;
-  border-radius: 32px;
+  border-radius: 40px;
   text-align: center;
 }
 .advisor p,
@@ -717,8 +757,7 @@ blockquote {
   margin-inline: auto;
 }
 .advisor .btn {
-  width: 243px;
-  text-align: left;
+  margin-top: 8px;
 }
 .environment {
   grid-template-columns: 1fr 500px;
@@ -744,7 +783,7 @@ blockquote {
   flex: none;
   width: 374px;
   height: 275px;
-  border-radius: 16px;
+  border-radius: 12px;
 }
 .initiatives .collage {
   height: 498px;
@@ -794,7 +833,7 @@ blockquote {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 60px;
+  gap: var(--section);
 }
 .efforts > .video {
   aspect-ratio: 16 / 9;
@@ -1001,29 +1040,29 @@ blockquote {
 /* Contact */
 .contact {
   width: 100%;
-  max-width: 1000px;
-  min-height: 812px;
+  max-width: 480px;
+  min-height: calc(100svh - 88px);
   margin-inline: auto;
-  padding: 64px 0 0 107px;
+  padding: 72px 0 var(--section);
 }
 .contact form {
   display: grid;
-  gap: 20px;
-  max-width: 480px;
+  gap: 24px;
   color: #888;
   font: 500 12px/1.2 Inter, sans-serif;
 }
 .contact h1 {
+  margin-bottom: 8px;
   text-align: center;
 }
 .contact label {
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 .pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 16px;
 }
 .contact :where(input:not([type='checkbox']), select, textarea) {
   width: 100%;
@@ -1110,7 +1149,8 @@ blockquote {
 .footer {
   display: flex;
   justify-content: space-between;
-  padding: 32px 80px;
+  align-items: center;
+  padding: 32px;
   background: var(--pink);
   color: var(--page);
   font-size: 20px;
@@ -1208,6 +1248,7 @@ blockquote {
 /* Tablet */
 @media (max-width: 1199.98px) {
   :root {
+    --section: 80px;
     --inset: 32px;
   }
   .hero {
@@ -1230,9 +1271,6 @@ blockquote {
   }
   .hero-home .hero-text {
     padding: 32px 56px;
-  }
-  .hero-mission {
-    height: 540px;
   }
   .hero-mission .hero-art > * {
     height: 280px;
@@ -1289,8 +1327,15 @@ blockquote {
     width: 382px;
     transform: none;
   }
-  .drop {
-    padding-bottom: 32px;
+  .planted {
+    align-items: stretch;
+  }
+  .planted > .taped {
+    align-self: center;
+  }
+  .split-taped.planted > .flowers {
+    align-self: end;
+    margin-bottom: calc(-6px - var(--section));
   }
   .drop .split-taped {
     align-items: end;
@@ -1305,11 +1350,15 @@ blockquote {
     width: 100%;
   }
 
+  .values ul {
+    column-gap: 12px;
+    font-size: 18px;
+  }
+  .hero .hero-text .vine {
+    margin-top: 20px;
+  }
   .stats {
     grid-template-columns: repeat(3, minmax(0, 320px));
-  }
-  .about {
-    padding: 24px;
   }
   .home-education {
     grid-template-columns: 1fr 1fr;
@@ -1347,14 +1396,11 @@ blockquote {
     contain: none;
   }
 
-  .objectives {
-    padding-bottom: 52px;
-  }
   .objectives .tiles li {
-    min-height: 269px;
+    min-height: 184px;
   }
   .quote-frame {
-    padding: 64px;
+    padding: 40px 32px 16px;
   }
   .quote {
     flex-direction: column;
@@ -1368,7 +1414,6 @@ blockquote {
   .videos > div:last-child {
     grid-template-columns: 495px;
     justify-content: center;
-    margin-top: 0;
   }
   .laurie {
     grid-template-columns: 60% 40%;
@@ -1424,10 +1469,7 @@ blockquote {
     padding: 32px;
   }
   .contact {
-    display: grid;
-    align-items: center;
-    min-height: 1080px;
-    padding-top: 0;
+    min-height: calc(100svh - 64px);
   }
   .support > img {
     width: 139.5px;
@@ -1443,7 +1485,15 @@ blockquote {
 /* Phone */
 @media (max-width: 809.98px) {
   :root {
-    --pad: 24px;
+    --section: 64px;
+    --gutter: 24px;
+  }
+  h1,
+  .h1 {
+    font-size: 36px;
+  }
+  h2 {
+    font-size: 28px;
   }
   .hero-art,
   .hero-home .hero-art,
@@ -1527,21 +1577,30 @@ blockquote {
     height: 342px;
   }
 
+  .values.pad {
+    padding-top: 40px;
+  }
   .stats {
-    padding: 40px 20px;
+    grid-template-columns: 260px;
+    gap: 8px;
+    padding: 48px 24px 0;
     font-size: 16px;
   }
   .stats .amount {
-    font-size: 21px;
+    font-size: 40px;
   }
   .about {
     padding-bottom: 0;
   }
   .about .split-taped {
-    gap: 0;
+    gap: 24px;
   }
-  .about .flowers {
+  .split-taped.planted > .flowers {
     align-self: center;
+    margin-bottom: -6px;
+  }
+  .planted > .taped {
+    align-self: stretch;
   }
   .home-education .collage {
     height: 270px;
@@ -1554,12 +1613,13 @@ blockquote {
     height: 367px;
   }
   .sponsors {
-    padding: 64px 24px 24px;
+    padding-bottom: 48px;
+  }
+  .sponsors ul {
+    gap: 32px;
   }
   .thanks {
     grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 24px;
   }
   .letter {
     flex-direction: column;
@@ -1582,8 +1642,12 @@ blockquote {
   .tiles {
     grid-template-columns: 1fr;
   }
+  .missions,
   .objectives {
-    padding-bottom: 24px;
+    gap: 48px;
+  }
+  .team-title {
+    padding-block: 56px 64px;
   }
   .objectives .tiles li {
     min-height: 0;
@@ -1593,14 +1657,13 @@ blockquote {
     padding: 24px;
   }
   .quote-frame {
-    padding: 24px;
+    padding: 32px 0 0;
   }
   .quote > img:not(.tape) {
     object-position: 48.9% 24.1%;
   }
   .videos > div:last-child {
     grid-template-columns: 1fr;
-    margin-top: 14px;
   }
   .board {
     gap: 24px;
@@ -1610,11 +1673,8 @@ blockquote {
     aspect-ratio: 1;
   }
 
-  .advisor {
-    padding: 24px;
-  }
   .advisor .wrap {
-    padding: 24px;
+    padding: 40px 24px;
   }
   .impact article {
     flex-direction: column;
@@ -1627,9 +1687,6 @@ blockquote {
     width: 100%;
     height: auto;
     aspect-ratio: 374 / 275;
-  }
-  .drop {
-    padding-bottom: 24px;
   }
   .drop .split-taped {
     align-items: stretch;
@@ -1648,9 +1705,6 @@ blockquote {
     padding: 24px;
   }
 
-  .efforts {
-    gap: 64px;
-  }
   .tooth {
     width: 100%;
   }
@@ -1696,7 +1750,7 @@ blockquote {
   .contact {
     display: block;
     min-height: calc(100svh - 64px);
-    padding: 64px 24px;
+    padding: 48px 24px var(--section);
   }
 
   .support > img {
