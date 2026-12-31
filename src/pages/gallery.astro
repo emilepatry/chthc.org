@@ -8,14 +8,14 @@ import { photos } from '../photos';
   <h1 class="sr-only">Gallery</h1>
   <ul class="gallery">
     {
-      photos.gallery.map((src, i) => (
+      photos.gallery.map(({ src, alt }, i) => (
         <li>
-          <button class="print" type="button" aria-label={`Open photo ${i + 1} of ${photos.gallery.length}`}>
+          <button class="print" type="button" aria-label={`Open photo ${i + 1}: ${alt}`}>
             <Image
               {src}
-              alt={`CanHelp mission photo ${i + 1}`}
-              widths={[Math.min(480, src.width), Math.min(1000, src.width)]}
-              sizes="(min-width: 810px) 240px, 50vw"
+              {alt}
+              widths={[320, 480, 640, 1000].map((w) => Math.min(w, src.width))}
+              sizes="(min-width: 810px) 220px, calc(50vw - 44px)"
               loading={i < 8 ? 'eager' : 'lazy'}
             />
           </button>
@@ -28,7 +28,7 @@ import { photos } from '../photos';
     <div class="print"><img alt="" /></div>
     <div class="viewer-bar">
       <button class="btn soft" type="button" data-step="-1">Previous</button>
-      <p aria-live="polite"></p>
+      <p aria-live="polite"><span></span><span class="sr-only"></span></p>
       <button class="btn soft" type="button" data-step="1">Next</button>
     </div>
     <button class="viewer-close" type="button" aria-label="Close">
@@ -41,7 +41,7 @@ import { photos } from '../photos';
   const prints = [...document.querySelectorAll<HTMLButtonElement>('.gallery button')];
   const viewer = document.querySelector<HTMLDialogElement>('.viewer')!;
   const photo = viewer.querySelector('img')!;
-  const count = viewer.querySelector('p')!;
+  const [count, words] = viewer.querySelectorAll('p span');
   let current = 0;
 
   const show = (index: number) => {
@@ -57,6 +57,7 @@ import { photos } from '../photos';
     photo.src = small.src;
     photo.alt = small.alt;
     count.textContent = `${current + 1} of ${prints.length}`;
+    words.textContent = `: ${small.alt}`;
   };
   prints.forEach((print, i) =>
     print.addEventListener('click', () => {

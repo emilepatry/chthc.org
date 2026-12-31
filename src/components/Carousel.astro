@@ -2,32 +2,27 @@
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 interface Props {
-  images: ImageMetadata[];
+  images: { src: ImageMetadata; alt: string }[];
   label: string;
   /** Widest a slide is shown on a desktop screen, in pixels. */
   width: number;
-  /** Seconds between slides. Leave out for a carousel that only moves when asked. */
-  every?: number;
   class?: string;
 }
-const { images, label, width, every, class: className } = Astro.props;
-// Past a dozen photos the dots no longer fit on a phone, so a count takes their place.
-const counted = images.length > 12;
+const { images, label, width, class: className } = Astro.props;
 ---
 
 <section
   class:list={['carousel', className]}
   aria-roledescription="carousel"
   aria-label={label}
-  data-every={every}
 >
   <ul>
     {
-      images.map((src, i) => (
+      images.map(({ src, alt }, i) => (
         <li aria-hidden={i > 0 ? 'true' : undefined}>
           <Image
             {src}
-            alt={`${label}, photo ${i + 1} of ${images.length}`}
+            {alt}
             widths={[400, 800, Math.min(src.width, width * 2)]}
             sizes={`(min-width: 1200px) ${width}px, 90vw`}
             loading={i === 0 ? 'eager' : 'lazy'}
@@ -40,7 +35,7 @@ const counted = images.length > 12;
   {
     ['Previous', 'Next'].map((name) => (
       <button class={`arrow ${name.toLowerCase()}`} type="button" aria-label={name}>
-        <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">
           <path
             d={name === 'Next' ? 'M17.5 12.5 25 20l-7.5 7.5' : 'M22.5 12.5 15 20l7.5 7.5'}
             fill="none"
@@ -53,15 +48,9 @@ const counted = images.length > 12;
       </button>
     ))
   }
-  {
-    counted ? (
-      <p class="count"><span data-count>1</span> of {images.length}</p>
-    ) : (
-      <div class="dots">
-        {images.map((_, i) => <button type="button" aria-label={`Go to photo ${i + 1}`} aria-current={i === 0} />)}
-      </div>
-    )
-  }
+  <p class="count" aria-live="polite">
+    <span data-count>1</span> of {images.length}<span class="sr-only" data-words></span>
+  </p>
 </section>
 
 <script>
@@ -70,8 +59,8 @@ const counted = images.length > 12;
   document.querySelectorAll<HTMLElement>('.carousel').forEach((root) => {
     const track = root.querySelector('ul')!;
     const slides = [...track.children] as HTMLElement[];
-    const dots = [...root.querySelectorAll<HTMLButtonElement>('.dots button')];
-    const counter = root.querySelector('[data-count]');
+    const counter = root.querySelector('[data-count]')!;
+    const words = root.querySelector('[data-words]')!;
     const count = slides.length;
     const gap = 10;
 
@@ -93,8 +82,7 @@ const counted = images.length > 12;
     };
     const mark = () => {
       const current = (index + count) % count;
-      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
-      if (counter) counter.textContent = String(current + 1);
+      counter.textContent = String(current + 1);
       slides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== current)));
       // Load the neighbours early so the next slide is ready.
       for (const step of [-1, 0, 1]) {
@@ -113,6 +101,7 @@ const counted = images.length > 12;
       index = to;
       place(true);
       mark();
+      words.textContent = `: ${slides[(index + count) % count].querySelector('img')!.alt}`;
     };
     const step = (by: number) => {
       settle();
@@ -120,32 +109,15 @@ const counted = images.length > 12;
     };
     track.addEventListener('transitionend', (event) => event.target === track && settle());
 
-    // Autoplay stops while someone is reading, hovering or dragging, and when the carousel is off screen.
-    let visible = false;
-    let busy = false;
-    let timer = 0;
-    const schedule = () => {
-      clearInterval(timer);
-      const every = Number(root.dataset.every);
-      if (every && visible && !busy && !calm.matches) timer = window.setInterval(() => step(1), every * 1000);
-    };
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) mark();
-      schedule();
+    // The photos beside the first one wait until the carousel is on screen.
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      mark();
+      observer.disconnect();
     }).observe(root);
-    const hold = (value: boolean) => () => {
-      busy = value;
-      schedule();
-    };
-    root.addEventListener('pointerenter', hold(true));
-    root.addEventListener('pointerleave', hold(false));
-    root.addEventListener('focusin', hold(true));
-    root.addEventListener('focusout', hold(false));
 
     root.querySelector('.previous')!.addEventListener('click', () => step(-1));
     root.querySelector('.next')!.addEventListener('click', () => step(1));
-    dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
 
     let start: number | null = null;
     track.addEventListener('pointerdown', (event) => {

@@ -23,6 +23,8 @@ Every push to `main` republishes the site.
 
 Photos appear in filename order. Large originals are fine: the build makes smaller versions for the web.
 
+When you add a gallery or mission photo, also add a line to `src/photo-descriptions.txt` saying what it shows, such as `gallery/431: Volunteers outside the clinic`. Screen readers read it aloud to people who can't see the photo. If you skip it, the photo still works.
+
 Small text edits can be made on github.com: open the file, press the pencil, and commit.
 
 ## Add a news item

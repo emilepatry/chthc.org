@@ -55,9 +55,6 @@ const touchIcon = await getImage({ src: logo, width: 180, format: 'png' });
         ['Quando', 'normal', '400', 'quando-400'],
         ['Rubik', 'normal', '300 900', 'rubik-var'],
         ['Rubik', 'italic', '300 900', 'rubik-italic-var'],
-        ['Inter', 'normal', '400', 'inter-400'],
-        ['Inter', 'normal', '500', 'inter-500'],
-        ['Inter', 'normal', '600', 'inter-600'],
       ]
         .map(
           ([family, style, weight, file]) =>
@@ -67,8 +64,9 @@ const touchIcon = await getImage({ src: logo, width: 180, format: 'png' });
     />
   </head>
   <body>
+    <a class="skip btn" href="#content">Skip to content</a>
     <Nav path={path} />
-    <main>
+    <main id="content" tabindex="-1">
       <slot />
       {closing && <SupportCta page={path.slice(1) || 'home'} />}
     </main>

@@ -80,7 +80,7 @@ const names = new Map(sponsors.map(({ photo, name }) => [photo, name]));
           <li id={`thanks-${thanked[i]}`}>
             <div class="print">
               <Tape kind="strip" />
-              <Photo {src} alt={`Holding a handmade sign: Thank you, ${names.get(thanked[i]) ?? thanked[i].replaceAll('-', ' ')}`} width={320} />
+              <Photo {src} alt={`Holding a handmade sign: Thank you, ${names.get(thanked[i]) ?? thanked[i].replaceAll('-', ' ')}`} width={320} small="288px" />
             </div>
           </li>
         ))

@@ -130,7 +130,7 @@ const letter = (await getEntry('letters', '000-louann-visconti'))!;
       <h2>Recent missions</h2>
       {missions.map((item) => <Postcard {item} />)}
     </div>
-    <Carousel class="mission-photos wrap" label="Mission photos" images={photos.mission} width={1000} every={4} />
+    <Carousel class="mission-photos wrap" label="Mission photos" images={photos.mission} width={1000} />
   </section>
 
   <Sponsors />
@@ -160,14 +160,7 @@ const letter = (await getEntry('letters', '000-louann-visconti'))!;
           <p>—Yvonne</p>
         </div>
       </div>
-      <iframe
-        class="video"
-        title="Volunteer testimonial from Yvonne"
-        loading="lazy"
-        allow="autoplay; encrypted-media; picture-in-picture"
-        referrerpolicy="strict-origin-when-cross-origin"
-        src="https://www.youtube.com/embed/zMqQRkg_SpI?iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=1&mute=1&loop=1&playlist=zMqQRkg_SpI"
-      ></iframe>
+      <Video id="zMqQRkg_SpI" title="Volunteer testimonial from Yvonne" />
     </div>
   </section>
 

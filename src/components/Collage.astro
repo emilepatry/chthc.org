@@ -9,5 +9,5 @@ const { images, alts } = Astro.props;
 ---
 
 <div class="collage">
-  {images.map((src, i) => <Photo src={src} alt={alts[i]} width={245} />)}
+  {images.map((src, i) => <Photo src={src} alt={alts[i]} width={245} small="50vw" />)}
 </div>

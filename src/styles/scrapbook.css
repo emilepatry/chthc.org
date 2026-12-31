@@ -57,9 +57,6 @@ h3,
   color: var(--ink);
   font-size: 16px;
 }
-.contact form {
-  font-size: 14px;
-}
 .contact button {
   height: 44px;
   font-size: 16px;
@@ -67,6 +64,20 @@ h3,
 .contact :is(input, select, textarea):focus {
   border-color: var(--pink);
   box-shadow: 0 0 0 3px var(--pink-soft);
+}
+.contact [aria-invalid='true'] {
+  border-color: #b3261e;
+}
+.contact .error {
+  color: #b3261e;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.contact button:disabled {
+  opacity: 0.7;
+}
+.contact [role='status']:empty {
+  display: none;
 }
 
 /* A thin edge keeps pale photos from melting into the page */
@@ -253,6 +264,7 @@ img.tape-strip {
   height: auto;
 }
 .sheet button {
+  min-height: 44px;
   padding: 12px 0;
   transition: scale 250ms var(--out);
 }
@@ -723,7 +735,16 @@ button {
     background: #356c5e;
   }
   .pill:hover {
+    background: var(--pink-dark);
     color: var(--on-pink);
+  }
+  .video:hover path:first-child {
+    fill: #f00;
+    fill-opacity: 1;
+  }
+  .footer a:hover {
+    color: rgb(255 255 255 / 0.8);
+    text-decoration: underline;
   }
   .arrow:hover {
     background: rgb(0 0 0 / 0.45);
