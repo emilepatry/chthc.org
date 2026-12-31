@@ -474,9 +474,6 @@ blockquote {
 .carousel ul:active {
   cursor: grabbing;
 }
-.carousel.vertical ul {
-  flex-direction: column;
-}
 .carousel li {
   flex: 0 0 100%;
   min-width: 0;
@@ -499,18 +496,6 @@ blockquote {
 .next {
   right: 20px;
 }
-.vertical .arrow {
-  left: calc(50% - 20px);
-  right: auto;
-  transform: rotate(90deg);
-}
-.vertical .previous {
-  top: 20px;
-}
-.vertical .next {
-  top: auto;
-  bottom: 20px;
-}
 .dots {
   position: absolute;
   bottom: 10px;
@@ -521,20 +506,9 @@ blockquote {
   background: rgb(0 0 0 / 0.2);
   transform: translateX(-50%);
 }
-.vertical .dots {
-  bottom: auto;
-  left: 10px;
-  top: 50%;
-  flex-direction: column;
-  padding: 5px 0;
-  transform: translateY(-50%);
-}
 .dots button {
   flex: none;
   padding: 10px 5px;
-}
-.vertical .dots button {
-  padding: 5px 10px;
 }
 .dots button::before {
   content: '';
@@ -601,43 +575,10 @@ blockquote {
   height: 800px;
   border-radius: 32px;
 }
-.sponsors {
-  padding: 0 var(--gutter) 72px;
-  text-align: center;
-}
-.sponsors ul {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 40px 56px;
-  margin-top: 40px;
-}
-/* Logos with a white box blend into the page. */
-.sponsors img {
-  mix-blend-mode: multiply;
-}
-.sponsors .rounded {
-  border-radius: 8px;
-}
-.thanks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  width: min(1000px, 100% - 2 * var(--gutter));
-}
-.thanks .carousel {
-  aspect-ratio: 1;
-  border-radius: 32px;
-}
 .letter {
   flex-direction: row;
   align-items: center;
   gap: 32px;
-}
-.letter > img:not(.tape) {
-  flex: none;
-  width: 338px;
 }
 .letter blockquote {
   font-style: italic;
@@ -653,15 +594,15 @@ blockquote {
   height: 307px;
   border-radius: 32px;
 }
-.safety > img,
-.laurie > img {
+.safety > img:not(.tape),
+.laurie > img:not(.tape) {
   justify-self: end;
   align-self: start;
   width: calc(100% - 64px);
   height: 442px;
   border-radius: 32px;
 }
-.safety > img {
+.safety > img:not(.tape) {
   height: 100%;
   min-height: 0;
   contain: size;
@@ -1131,7 +1072,7 @@ blockquote {
   gap: 24px;
   text-align: center;
 }
-.support > div {
+.support > .closing {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1143,7 +1084,7 @@ blockquote {
 .support.home p {
   max-width: 634px;
 }
-.support > img {
+.support > .hummingbird {
   width: 209.9px;
 }
 .footer {
@@ -1375,9 +1316,6 @@ blockquote {
   .mission-photos {
     height: 598px;
   }
-  .letter > img:not(.tape) {
-    width: 30%;
-  }
   .volunteer,
   .environment {
     grid-template-columns: 1fr 1fr;
@@ -1387,13 +1325,6 @@ blockquote {
   }
   .environment {
     grid-template-columns: 1fr 50%;
-  }
-  .safety {
-    align-items: start;
-  }
-  .safety > img {
-    height: 466px;
-    contain: none;
   }
 
   .objectives .tiles li {
@@ -1418,7 +1349,7 @@ blockquote {
   .laurie {
     grid-template-columns: 60% 40%;
   }
-  .laurie > img {
+  .laurie > img:not(.tape) {
     width: calc(100% - 32px);
     height: 243px;
   }
@@ -1471,10 +1402,10 @@ blockquote {
   .contact {
     min-height: calc(100svh - 64px);
   }
-  .support > img {
+  .support > .hummingbird {
     width: 139.5px;
   }
-  .support.home > img {
+  .support.home > .hummingbird {
     width: 160px;
   }
   .support.home p {
@@ -1612,30 +1543,19 @@ blockquote {
   .mission-photos {
     height: 367px;
   }
-  .sponsors {
-    padding-bottom: 48px;
-  }
-  .sponsors ul {
-    gap: 32px;
-  }
-  .thanks {
-    grid-template-columns: 1fr;
-  }
   .letter {
     flex-direction: column;
-  }
-  .letter > img:not(.tape) {
-    width: 55%;
   }
   .volunteer iframe {
     height: 226px;
   }
-  .safety > img,
-  .laurie > img {
+  .safety > img:not(.tape),
+  .laurie > img:not(.tape) {
     width: 100%;
     height: 353px;
+    contain: none;
   }
-  .laurie > img {
+  .laurie > img:not(.tape) {
     height: 243px;
   }
 
@@ -1753,10 +1673,10 @@ blockquote {
     padding: 48px 24px var(--section);
   }
 
-  .support > img {
+  .support > .hummingbird {
     width: 54.7px;
   }
-  .support.mission > img {
+  .support.mission > .hummingbird {
     width: 113px;
   }
   .footer {

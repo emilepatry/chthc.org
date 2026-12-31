@@ -1,0 +1,78 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Tape from './Tape.astro';
+import Vine from './Vine.astro';
+
+interface Props {
+  letters: CollectionEntry<'letters'>[];
+}
+const { letters } = Astro.props;
+const sheets = await Promise.all(letters.map(async (letter) => ({ letter, Content: (await render(letter)).Content })));
+---
+
+{
+  sheets.map(({ letter: { id, data }, Content }, i) => (
+    <dialog class="letter-dialog" id={`letter-${id}`} aria-labelledby={`letter-${id}-name`}>
+      <article class="letter-sheet">
+        <Tape kind="strip" />
+        <header>
+          <p class="small">{data.title}</p>
+          <h2 id={`letter-${id}-name`} tabindex="-1">{data.name}</h2>
+          {data.role && <p>{data.role}</p>}
+          <Vine />
+        </header>
+        {data.summary && <p class="summary">{data.summary}</p>}
+        <div class="prose"><Content /></div>
+        {!data.unsigned && <p class="signature">{data.name}</p>}
+        {sheets.length > 1 && (
+          <button class="pill" type="button" data-letter={sheets[(i + 1) % sheets.length].letter.id}>
+            Read the next one
+          </button>
+        )}
+      </article>
+      <button class="viewer-close" type="button" aria-label="Close" data-close>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </dialog>
+  ))
+}
+
+<script>
+  // Anything marked data-letter opens that letter here. Without JavaScript the link leads to the original file.
+  let opener: HTMLElement | null = null;
+  document.querySelectorAll<HTMLElement>('[data-letter]').forEach((trigger) => {
+    trigger.addEventListener('click', (event) => {
+      const letter = document.getElementById(`letter-${trigger.dataset.letter}`) as HTMLDialogElement | null;
+      if (!letter) return;
+      const { ctrlKey, metaKey, shiftKey } = event as MouseEvent;
+      if (ctrlKey || metaKey || shiftKey) return;
+      event.preventDefault();
+      const current = trigger.closest('dialog');
+      if (current) {
+        current.classList.add('turning');
+        letter.classList.add('turning');
+        current.close();
+      } else {
+        letter.classList.remove('turning');
+        opener = trigger;
+      }
+      letter.showModal();
+      letter.scrollTop = 0;
+      letter.querySelector('h2')!.focus({ preventScroll: true });
+    });
+  });
+  document.querySelectorAll<HTMLDialogElement>('.letter-dialog').forEach((letter) => {
+    letter.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      if (target !== letter && !target.closest('[data-close]')) return;
+      letter.classList.remove('turning');
+      letter.close();
+    });
+    letter.addEventListener('cancel', () => letter.classList.remove('turning'));
+    letter.addEventListener('close', () => {
+      if (!document.querySelector('dialog[open]')) opener?.focus({ preventScroll: true });
+    });
+  });
+</script>

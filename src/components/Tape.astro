@@ -2,7 +2,22 @@
 import { Image } from 'astro:assets';
 import left from '../assets/img/tape-left.png';
 import right from '../assets/img/tape-right.png';
+import strip from '../assets/img/tape-strip.png';
+interface Props {
+  /** Two corners hold up a card. A strip holds one photo or letter, or joins two things side by side. */
+  kind?: 'corners' | 'strip';
+  class?: string;
+}
+const { kind = 'corners', class: className } = Astro.props;
 ---
 
-<Image class="tape tape-left" src={left} alt="" width={122} densities={[1, 2]} />
-<Image class="tape tape-right" src={right} alt="" width={123} densities={[1, 2]} />
+{
+  kind === 'strip' ? (
+    <Image class:list={['tape tape-strip', className]} src={strip} alt="" width={132} densities={[1, 2]} />
+  ) : (
+    <>
+      <Image class="tape tape-left" src={left} alt="" width={122} densities={[1, 2]} />
+      <Image class="tape tape-right" src={right} alt="" width={123} densities={[1, 2]} />
+    </>
+  )
+}

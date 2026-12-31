@@ -7,8 +7,10 @@ import Photo from '../components/Photo.astro';
 import Collage from '../components/Collage.astro';
 import Carousel from '../components/Carousel.astro';
 import Postcard from '../components/Postcard.astro';
-import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
+import Sponsors from '../components/Sponsors.astro';
+import Letters from '../components/Letters.astro';
+import { getImage, Image } from 'astro:assets';
+import { getCollection, getEntry } from 'astro:content';
 import { url } from '../site';
 import { photos } from '../photos';
 import red from '../assets/img/value-heart-red.png';
@@ -22,19 +24,9 @@ import talk from '../assets/img/sustainability-talk.png';
 import clinic from '../assets/img/dental-clinic.png';
 import envelope from '../assets/img/testimonial-envelope.png';
 import safety from '../assets/img/safety-heart-hands.jpg';
-import clinicalResearch from '../assets/sponsors/clinical-research-associates.png';
-import dentalEcoBibs from '../assets/sponsors/dental-eco-bibs.png';
-import henrySchein from '../assets/sponsors/henry-schein.png';
-import redCircle from '../assets/sponsors/red-circle.png';
-import lloydHoffman from '../assets/sponsors/dr-lloyd-hoffman.jpg';
-import imageDental from '../assets/sponsors/image-dental-laboratory.png';
-import toothFairy from '../assets/sponsors/tooth-fairy-foundation.png';
-import dentsplySirona from '../assets/sponsors/dentsply-sirona.png';
-import sinclair from '../assets/sponsors/sinclair.jpg';
-import larrSales from '../assets/sponsors/larr-sales.png';
-import surgicalRoom from '../assets/sponsors/surgical-room.png';
-import oralB from '../assets/sponsors/oral-b.png';
-import micrylium from '../assets/sponsors/micrylium.jpg';
+import suitcase from '../assets/img/suitcase.png';
+import duffel from '../assets/img/duffel-bag.png';
+import strip from '../assets/img/tape-strip.png';
 
 const values = [
   ['Luck', red],
@@ -51,21 +43,8 @@ const news = (await getCollection('news')).sort((a, b) => b.id.localeCompare(a.i
 const missions = news.filter((item) => !item.data.link);
 const articles = news.filter((item) => item.data.link);
 
-const sponsors = [
-  { src: clinicalResearch, name: 'Clinical Research Associates, Inc.', width: 376, height: 64 },
-  { src: dentalEcoBibs, name: 'DentalEcoBibs', width: 356, height: 64 },
-  { src: henrySchein, name: 'Henry Schein', width: 363, height: 64 },
-  { src: redCircle, name: 'Sponsor logo', width: 64, height: 64 },
-  { src: lloydHoffman, name: 'Dr. Lloyd Hoffman, periodontist', width: 207, height: 64, rounded: true },
-  { src: imageDental, name: 'Image Dental Laboratory', width: 174, height: 64 },
-  { src: toothFairy, name: 'The Tooth Fairy Children’s Foundation', width: 158, height: 103 },
-  { src: dentsplySirona, name: 'Dentsply Sirona', width: 227, height: 64 },
-  { src: sinclair, name: 'Sinclair Dental', width: 204, height: 64 },
-  { src: larrSales, name: 'Larr Sales Inc.', width: 482, height: 64, rounded: true },
-  { src: surgicalRoom, name: 'Surgical Room', width: 192, height: 64 },
-  { src: oralB, name: 'Oral-B', width: 193, height: 64 },
-  { src: micrylium, name: 'Micrylium', width: 267, height: 64 },
-];
+const tape = await getImage({ src: strip, width: 541 });
+const letter = (await getEntry('letters', '000-louann-visconti'))!;
 ---
 
 <Base path="/">
@@ -95,9 +74,9 @@ const sponsors = [
     </ul>
   </section>
 
-  <section class="stats">
+  <section class="stats" style={`--tape:url(${tape.src})`}>
     <p>Approximately</p>
-    <p class="amount">$800,000</p>
+    <p class="amount"><span class="on-tape">$800,000</span></p>
     <p class="detail">of free dental care to communities in need in developing countries.</p>
   </section>
 
@@ -130,9 +109,13 @@ const sponsors = [
   <section class="pad missions">
     <div class="wrap stack-lg">
       <h2>Upcoming missions</h2>
-      <article class="card">
+      <article class="card packed">
         <h3>Stay Tuned!</h3>
         <p>Please contact Dr. Houston. Some missions may be in the works, but not yet reflected on the website.</p>
+        <div class="luggage" aria-hidden="true">
+          <Image src={duffel} alt="" width={150} densities={[1, 2]} />
+          <Image src={suitcase} alt="" width={190} densities={[1, 2]} />
+        </div>
       </article>
     </div>
     {
@@ -150,43 +133,22 @@ const sponsors = [
     <Carousel class="mission-photos wrap" label="Mission photos" images={photos.mission} width={1000} every={4} />
   </section>
 
-  <section class="sponsors">
-    <h2>Thank you to our sponsors</h2>
-    <ul class="wrap">
-      {
-        sponsors.map(({ src, name, width, height, rounded }) => (
-          <li>
-            <Image
-              {src}
-              alt={name}
-              width={Math.min(width * 2, src.width)}
-              style={`width:${width}px;aspect-ratio:${width}/${height}`}
-              class:list={{ rounded }}
-            />
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="thanks wrap">
-    <Carousel vertical label="Thank you, Surgical Room" images={photos.thanksLeft} width={463} />
-    <Carousel vertical label="Thank you, Larr Sales" images={photos.thanksRight} width={463} />
-  </section>
+  <Sponsors />
 
   <section class="pad">
     <div class="wrap taped letter">
       <Tape />
-      <div class="envelope">
+      <div class="envelope" data-letter={letter.id}>
         <Image src={envelope} alt="An envelope holding a letter from Dr. LouAnn Visconti" width={338} densities={[1, 2]} />
         <Image class="note" src={envelope} alt="" width={338} densities={[1, 2]} />
       </div>
       <div>
         <blockquote>“I will carry with me and cherish a feeling that I was a part of something much bigger than all of us!”</blockquote>
         <p>—Dr. LouAnn Visconti</p>
-        <a class="pill" href={url('/files/testimonial-louann-visconti.jpg')} target="_blank">Read testimonial</a>
+        <a class="pill" href={url(`/files/${letter.data.original}`)} data-letter={letter.id}>Read testimonial</a>
       </div>
     </div>
+    <Letters letters={[letter]} />
   </section>
 
   <section class="pad peach">
@@ -210,9 +172,10 @@ const sponsors = [
   </section>
 
   <section class="pad">
-    <div class="wrap split-taped safety">
+    <div class="wrap split-taped joined safety">
+      <Tape kind="strip" class="high" />
+      <Tape kind="strip" class="low" />
       <div class="taped">
-        <Tape />
         <h2>Safety measures</h2>
         <div class="prose">
           <p>

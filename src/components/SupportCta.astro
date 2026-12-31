@@ -1,13 +1,22 @@
 ---
 import { Image } from 'astro:assets';
 import hummingbird from '../assets/img/hummingbird.png';
+import small from '../assets/img/flower-left.png';
+import tall from '../assets/img/flower-right.png';
 import { url } from '../site';
 const { page } = Astro.props;
 ---
 
 <section class:list={['support pad', page]} data-support>
   <Image class="hummingbird" src={hummingbird} alt="" width={210} densities={[1, 2]} />
-  <div>
+  <!-- Rooted in the footer, so the hummingbird has a garden to visit. -->
+  <div class="garden" aria-hidden="true">
+    <Image src={tall} alt="" width={90} densities={[1, 2]} />
+    <Image src={small} alt="" width={40} densities={[1, 2]} />
+    <Image src={small} alt="" width={40} densities={[1, 2]} />
+    <Image src={tall} alt="" width={90} densities={[1, 2]} />
+  </div>
+  <div class="closing">
     <h2 class="h1">Everything counts</h2>
     <p>
       Your support makes a difference. Every action helps us move closer to our mission. Together, we can create a

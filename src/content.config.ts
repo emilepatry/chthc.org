@@ -16,4 +16,19 @@ const news = defineCollection({
     }),
 });
 
-export const collections = { news };
+// Testimonials that open on the page. See "Add a testimonial" in the README.
+const letters = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/letters' }),
+  schema: z.object({
+    title: z.string(),
+    name: z.string(),
+    /** Set when the writer isn't named, so the letter isn't signed with the heading. */
+    unsigned: z.boolean().default(false),
+    role: z.string().optional(),
+    summary: z.string().optional(),
+    /** The scan or PDF in public/files, for browsers without JavaScript. */
+    original: z.string().optional(),
+  }),
+});
+
+export const collections = { news, letters };

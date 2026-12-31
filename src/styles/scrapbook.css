@@ -157,6 +157,287 @@ h3,
   transition: rotate 900ms var(--settle);
 }
 
+/* One straight piece, for a photo, a letter or the seam between two things */
+img.tape-strip {
+  left: 50%;
+  top: -26px;
+  width: 112px;
+  translate: -50%;
+  rotate: var(--lean, -3deg);
+}
+/* A number written on the tape: the torn ends keep their shape and the middle stretches to fit */
+.stats .on-tape {
+  display: inline-block;
+  padding: 14px 34px 16px;
+  border: 0 solid transparent;
+  border-image: var(--tape) 0 70 fill / 0 28px stretch;
+  color: #fff;
+  rotate: -2.5deg;
+  filter: drop-shadow(0 1px 1px rgb(60 30 20 / 0.22));
+}
+/* A card and a photo held together where they meet */
+.joined {
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.joined > .tape-strip {
+  top: 16%;
+}
+.joined > .low {
+  --lean: 4deg;
+  top: 72%;
+}
+/* Laurie's photo is shorter than the words beside it */
+.laurie > .tape-strip {
+  top: 64px;
+}
+.laurie > .low {
+  top: 330px;
+}
+.joined.split-taped > :is(img:not(.tape), .taped) {
+  width: 100%;
+}
+
+/* Luggage, wrapped in the same tape */
+.packed {
+  position: relative;
+  padding-right: 340px;
+}
+.luggage {
+  position: absolute;
+  right: 56px;
+  bottom: 14px;
+  display: flex;
+  align-items: flex-end;
+  filter: drop-shadow(0 6px 6px rgb(60 30 20 / 0.2));
+}
+.luggage img:first-child {
+  width: 118px;
+  margin: 0 -22px -4px 0;
+}
+.luggage img:last-child {
+  width: 168px;
+}
+
+/* Sponsors: logos on one taped-up sheet, thank-you prints sliding past below */
+.sponsors {
+  padding-bottom: 72px;
+}
+.sheet {
+  position: relative;
+  padding: 56px 40px 36px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: var(--paper);
+  text-align: center;
+}
+.sheet > ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+}
+.sheet li {
+  display: grid;
+  place-items: center;
+  flex: 0 0 25%;
+  height: 120px;
+  padding: 0 12px;
+}
+.sheet li:nth-child(n + 5):nth-child(-n + 9) {
+  flex-basis: 20%;
+}
+.sheet li img {
+  max-width: 100%;
+  height: auto;
+}
+.sheet button {
+  padding: 12px 0;
+  transition: scale 250ms var(--out);
+}
+.sheet button:active {
+  scale: 0.96;
+}
+.sheet .label {
+  border-radius: 6px;
+}
+.sheet .business-card {
+  border-radius: 2px;
+  box-shadow: var(--paper);
+  rotate: -2deg;
+}
+.thanks {
+  margin: 24px calc(-1 * var(--gutter)) 0;
+}
+.thanks ul {
+  --edge: max(var(--gutter), (100% - 1000px) / 2);
+  position: relative;
+  display: flex;
+  gap: 32px;
+  overflow-x: auto;
+  padding: 48px var(--edge) 40px;
+  scroll-padding-inline: var(--edge);
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.thanks .tape-strip {
+  top: -32px;
+}
+.thanks li {
+  flex: none;
+  width: 312px;
+  scroll-snap-align: start;
+}
+.thanks .print {
+  position: relative;
+  padding: 12px 12px 44px;
+  rotate: var(--tilt, 0deg);
+  transition:
+    rotate 350ms var(--settle),
+    scale 350ms var(--settle);
+}
+.thanks .print > img:not(.tape) {
+  aspect-ratio: 1;
+}
+.thanks li:nth-child(3n + 1) {
+  --tilt: -1.4deg;
+}
+.thanks li:nth-child(3n + 2) {
+  --tilt: 1deg;
+  --lean: 4deg;
+}
+.thanks li:nth-child(4n + 3) {
+  --tilt: -0.6deg;
+  --lean: -6deg;
+}
+.thanks .picked .print {
+  rotate: 0deg;
+  scale: 1.04;
+}
+.arrows {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.thanks .arrow {
+  position: static;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: var(--paper);
+}
+.thanks .arrow:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Letters open on the page as a sheet of paper */
+[data-letter] {
+  cursor: pointer;
+}
+.letter-dialog {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  padding: 72px 24px;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: none;
+  color: var(--text);
+  text-align: left;
+}
+.letter-dialog::backdrop {
+  background: rgb(74 42 34 / 0.55);
+}
+.letter-sheet {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 64px 72px 56px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: var(--paper-lifted);
+}
+.letter-sheet > .tape-strip {
+  top: -30px;
+  width: 140px;
+}
+.letter-sheet h2 {
+  outline: 0;
+}
+.letter-sheet header .small {
+  margin-bottom: 4px;
+}
+/* Bled to the edges of the paper */
+.letter-sheet .vine {
+  position: static;
+  height: 32px;
+  margin: 20px -72px 32px;
+  overflow: hidden;
+}
+.letter-sheet .vine img {
+  width: 820px;
+  max-width: none;
+  height: auto;
+}
+.letter-sheet .summary {
+  margin-bottom: 20px;
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.letter-sheet .prose {
+  font-size: 17px;
+  line-height: 1.7;
+}
+.letter-sheet .signature {
+  margin-top: 32px;
+  color: var(--ink);
+  font: 400 20px/1.4 Quando, serif;
+}
+.letter-sheet .pill {
+  margin-top: 32px;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+/* The paper slides up as if out of its envelope, and leaves faster than it came. */
+.letter-dialog,
+.letter-dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity 160ms ease-out,
+    display 160ms allow-discrete,
+    overlay 160ms allow-discrete;
+}
+.letter-dialog[open],
+.letter-dialog[open]::backdrop {
+  opacity: 1;
+  transition-duration: 250ms;
+}
+.letter-dialog[open] .letter-sheet {
+  transition: translate 420ms var(--out);
+}
+@starting-style {
+  .letter-dialog[open],
+  .letter-dialog[open]::backdrop {
+    opacity: 0;
+  }
+  .letter-dialog[open] .letter-sheet {
+    translate: 0 64px;
+  }
+}
+/* From one letter to the next, only the page changes. */
+.letter-dialog.turning,
+.letter-dialog.turning::backdrop,
+.letter-dialog.turning .letter-sheet {
+  transition: none;
+}
+
 /* Postcards */
 .postcard {
   position: relative;
@@ -226,7 +507,7 @@ h3,
   background: #fff;
   box-shadow: var(--paper);
 }
-.print img {
+.print img:not(.tape) {
   width: 100%;
   border-radius: 2px;
 }
@@ -280,6 +561,35 @@ h3,
   to {
     transform: translateY(-5px) rotate(2deg);
   }
+}
+
+.support > .closing {
+  position: relative;
+}
+.garden img {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% + var(--at));
+  width: auto;
+  height: var(--tall);
+  transform-origin: 50% 100%;
+  translate: -50% 4px;
+}
+.garden img:nth-child(1) {
+  --at: -480px;
+  --tall: 330px;
+}
+.garden img:nth-child(2) {
+  --at: -400px;
+  --tall: 220px;
+}
+.garden img:nth-child(3) {
+  --at: 480px;
+  --tall: 290px;
+}
+.garden img:nth-child(4) {
+  --at: 400px;
+  --tall: 240px;
 }
 
 /* Laurie's desk */
@@ -427,6 +737,15 @@ button {
   .flowers:hover {
     rotate: 3deg;
   }
+  .sheet button:hover {
+    scale: 1.06;
+  }
+  .thanks .print:hover {
+    rotate: 0deg;
+  }
+  .thanks .arrow:not(:disabled):hover {
+    background: var(--pink-soft);
+  }
   .letter:hover .note {
     translate: 0 -5%;
   }
@@ -450,11 +769,129 @@ button {
   }
 }
 @media (max-width: 1199.98px) {
+  .joined > .tape-strip {
+    width: 76px;
+  }
+  .laurie > .low {
+    top: 190px;
+  }
+  .joined.safety {
+    align-items: stretch;
+  }
+  .stats .on-tape {
+    padding: 12px 24px 14px;
+    font-size: 34px;
+  }
+  .support.home p {
+    max-width: 540px;
+  }
   .letter .envelope {
     width: 30%;
   }
 }
+@media (max-width: 1099.98px) {
+  .garden img:nth-child(-n + 2) {
+    left: 40px;
+  }
+  .garden img:nth-child(n + 3) {
+    left: calc(100% - 40px);
+  }
+  .garden img:nth-child(2n) {
+    margin-left: 0;
+  }
+  .garden img:is(:nth-child(2), :nth-child(3)) {
+    display: none;
+  }
+}
 @media (max-width: 809.98px) {
+  /* Smaller corners, so they clear the headings */
+  .tape-left,
+  .tape-right {
+    top: -28px;
+    width: 88px;
+  }
+  .tape-left {
+    left: -22px;
+  }
+  .tape-right {
+    right: -22px;
+  }
+  .stats .on-tape {
+    margin-block: 4px 8px;
+  }
+  /* Stacked, the seam runs across, so one piece is turned to close it */
+  .joined > .tape-strip.high {
+    position: relative;
+    order: 1;
+    top: 0;
+    left: 0;
+    align-self: flex-end;
+    width: 100px;
+    margin: -33px 16px;
+    translate: 0;
+    rotate: 86deg;
+  }
+  .laurie > .tape-strip.high {
+    align-self: flex-start;
+    width: 72px;
+    margin-block: -27px;
+  }
+  .joined > img:not(.tape) {
+    order: 2;
+  }
+  .joined > .low {
+    display: none;
+  }
+  .packed {
+    padding-right: 24px;
+    padding-bottom: 168px;
+  }
+  .luggage {
+    right: 24px;
+  }
+  .luggage img:first-child {
+    width: 92px;
+  }
+  .luggage img:last-child {
+    width: 128px;
+  }
+  .sheet {
+    padding: 48px 12px 24px;
+  }
+  .sheet li,
+  .sheet li:nth-child(n + 5):nth-child(-n + 9) {
+    flex-basis: 50%;
+    height: 96px;
+    padding: 0 12px;
+  }
+  .thanks {
+    margin-top: 8px;
+  }
+  .thanks ul {
+    gap: 20px;
+  }
+  .thanks li {
+    width: min(76vw, 312px);
+    scroll-snap-align: center;
+  }
+  .letter-dialog {
+    padding: 56px 12px 24px;
+  }
+  .letter-sheet {
+    padding: 48px 24px 32px;
+  }
+  .letter-sheet .vine {
+    margin-inline: -24px;
+  }
+  .support.pad {
+    padding-bottom: 168px;
+  }
+  .garden img:nth-child(n) {
+    --tall: 150px;
+  }
+  .garden img:nth-child(4) {
+    --tall: 120px;
+  }
   .letter .envelope {
     width: 55%;
   }
@@ -515,5 +952,10 @@ button {
   .growing .hero .vine img,
   .sipping {
     animation: none;
+  }
+  @starting-style {
+    .letter-dialog[open] .letter-sheet {
+      translate: 0;
+    }
   }
 }

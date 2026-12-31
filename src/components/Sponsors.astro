@@ -1,0 +1,140 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Photo from './Photo.astro';
+import Tape from './Tape.astro';
+import { photos, thanked } from '../photos';
+import clinicalResearch from '../assets/sponsors/clinical-research-associates.png';
+import dentalEcoBibs from '../assets/sponsors/dental-eco-bibs.png';
+import henrySchein from '../assets/sponsors/henry-schein.png';
+import redCircle from '../assets/sponsors/red-circle.png';
+import lloydHoffman from '../assets/sponsors/dr-lloyd-hoffman.jpg';
+import imageDental from '../assets/sponsors/image-dental-laboratory.png';
+import toothFairy from '../assets/sponsors/tooth-fairy-foundation.png';
+import dentsplySirona from '../assets/sponsors/dentsply-sirona.png';
+import sinclair from '../assets/sponsors/sinclair.jpg';
+import larrSales from '../assets/sponsors/larr-sales.png';
+import surgicalRoom from '../assets/sponsors/surgical-room.png';
+import oralB from '../assets/sponsors/oral-b.png';
+import micrylium from '../assets/sponsors/micrylium.jpg';
+
+interface Sponsor {
+  src: ImageMetadata;
+  name: string;
+  /** Nudges a logo that looks heavier or lighter than its neighbours. */
+  scale?: number;
+  /** The name in the thank-you photo's file name. Pressing the logo then slides to that photo. */
+  photo?: string;
+  kind?: 'label' | 'business-card';
+}
+// Four, five and four to a row on a computer. Bold logos are spread out so no row outweighs another.
+const sponsors: Sponsor[] = [
+  { src: henrySchein, name: 'Henry Schein' },
+  { src: toothFairy, name: 'The Tooth Fairy Children’s Foundation', scale: 1.25, photo: 'tooth-fairy' },
+  { src: dentsplySirona, name: 'Dentsply Sirona', scale: 0.95, photo: 'dentsply-sirona' },
+  { src: sinclair, name: 'Sinclair Dental', scale: 0.95, photo: 'sinclair' },
+  { src: imageDental, name: 'Image Dental Laboratory', scale: 1.1 },
+  { src: micrylium, name: 'Micrylium', scale: 0.95, photo: 'micrylium' },
+  { src: redCircle, name: 'Sponsor logo', scale: 0.8 },
+  { src: surgicalRoom, name: 'Surgical Room', scale: 1.25, photo: 'surgical-room' },
+  { src: lloydHoffman, name: 'Dr. Lloyd Hoffman, periodontist', kind: 'business-card' },
+  { src: larrSales, name: 'Larr Sales Inc.', kind: 'label', photo: 'larr-sales' },
+  { src: dentalEcoBibs, name: 'DentalEcoBibs' },
+  { src: clinicalResearch, name: 'Clinical Research Associates, Inc.' },
+  { src: oralB, name: 'Oral-B', scale: 0.85, photo: 'oral-b' },
+];
+// Every logo covers about the same area, so a long one and a round one carry the same weight.
+const sized = (src: ImageMetadata, scale = 1) => Math.round(Math.min(Math.sqrt(10200 * (src.width / src.height)), 212) * scale);
+const names = new Map(sponsors.map(({ photo, name }) => [photo, name]));
+---
+
+<section class="sponsors pad mint">
+  <div class="wrap sheet">
+    <Tape />
+    <h2>Thank you to our sponsors</h2>
+    <ul>
+      {
+        sponsors.map(({ src, name, scale, photo, kind }) => {
+          const width = sized(src, scale);
+          const logo = { src, alt: name, width: Math.min(width * 2, src.width), class: kind, style: `width:${width}px` };
+          return (
+            <li>
+              {photo ? (
+                <button type="button" data-photo={photo} title="See their thank-you photo">
+                  <Image {...logo} />
+                </button>
+              ) : (
+                <Image {...logo} />
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+
+  <div class="thanks" role="region" aria-label="Thank-you photos">
+    <ul tabindex="0">
+      {
+        photos.thanks.map((src, i) => (
+          <li id={`thanks-${thanked[i]}`}>
+            <div class="print">
+              <Tape kind="strip" />
+              <Photo {src} alt={`Holding a handmade sign: Thank you, ${names.get(thanked[i]) ?? thanked[i].replaceAll('-', ' ')}`} width={320} />
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="arrows">
+      {
+        ['Previous', 'Next'].map((name) => (
+          <button class="arrow" type="button" aria-label={`${name} photo`} data-by={name === 'Next' ? 1 : -1}>
+            <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">
+              <path
+                d={name === 'Next' ? 'M17.5 12.5 25 20l-7.5 7.5' : 'M22.5 12.5 15 20l7.5 7.5'}
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const strip = document.querySelector<HTMLElement>('.thanks ul')!;
+  const slides = [...strip.children] as HTMLElement[];
+  const arrows = [...document.querySelectorAll<HTMLButtonElement>('.thanks .arrow')];
+  const behavior = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+
+  // The strip scrolls natively, so swiping and trackpads work without any help from here.
+  const step = () => slides[1].offsetLeft - slides[0].offsetLeft;
+  const mark = () => {
+    const end = strip.scrollWidth - strip.clientWidth;
+    arrows[0].disabled = strip.scrollLeft < 4;
+    arrows[1].disabled = strip.scrollLeft > end - 4;
+  };
+  arrows.forEach((arrow) =>
+    arrow.addEventListener('click', () => strip.scrollBy({ left: Number(arrow.dataset.by) * step(), behavior: behavior() })),
+  );
+  strip.addEventListener('scroll', mark, { passive: true });
+  new ResizeObserver(mark).observe(strip);
+
+  // Pressing a sponsor's logo brings their thank-you photo to the middle.
+  document.querySelectorAll<HTMLElement>('[data-photo]').forEach((logo) =>
+    logo.addEventListener('click', () => {
+      const slide = document.getElementById(`thanks-${logo.dataset.photo}`);
+      if (!slide) return;
+      slides.forEach((other) => other.classList.toggle('picked', other === slide));
+      const box = strip.getBoundingClientRect();
+      if (box.bottom > innerHeight) scrollBy({ top: Math.min(box.bottom - innerHeight + 24, box.top - 24), behavior: behavior() });
+      strip.scrollTo({ left: slide.offsetLeft - (strip.clientWidth - slide.offsetWidth) / 2, behavior: behavior() });
+    }),
+  );
+</script>

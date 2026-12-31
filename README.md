@@ -14,10 +14,12 @@ Every push to `main` republishes the site.
 | Words on a page | `src/pages/<page>.astro` |
 | Menu, footer, "Everything counts" block | `src/components/Nav.astro`, `Footer.astro`, `SupportCta.astro` |
 | Colours, spacing, fonts | `src/styles/global.css` |
-| Hearts, stamps, photo prints, hummingbird | `src/styles/scrapbook.css` |
+| Tape, hearts, stamps, photo prints, letters, flowers, hummingbird | `src/styles/scrapbook.css` |
 | Gallery photos | Add or remove files in `src/assets/gallery` |
 | Home page mission photos | Add or remove files in `src/assets/mission-photos` |
-| PDFs (testimonials and reflections) | `public/files` |
+| Testimonials | Add a file in `src/letters` (see below) |
+| Sponsor logos | `src/components/Sponsors.astro`, with the logo in `src/assets/sponsors` |
+| Sponsor thank-you photos | Add or remove files in `src/assets/thanks` |
 
 Photos appear in filename order. Large originals are fine: the build makes smaller versions for the web.
 
@@ -45,6 +47,24 @@ A few sentences about the trip.
 3. For a photo, first upload it to `src/news/photos`. A file for a photo that isn't there stops the site from publishing, and the old version stays up.
 
 An item with a `link` shows under "In the news" with a "Read the article" button. The rest show under "Recent missions". The stamp is added for you.
+
+## Add a testimonial
+
+Each one on the Blog page is a file in `src/letters`, shown lowest number first. It opens on the page as a letter. Create the next number, such as `007-ana-lopez.md`:
+
+```md
+---
+title: Volunteer reflection
+name: Ana Lopez
+summary: One line that sums it up
+---
+
+The testimonial, with a blank line between paragraphs.
+```
+
+Only `title` and `name` are required. `000-louann-visconti.md` is the letter in the envelope on the home page.
+
+A sponsor's logo and thank-you photo are linked by name: `001-tooth-fairy.jpg` goes with the logo marked `photo: 'tooth-fairy'`.
 
 ## Run it on your computer
 
