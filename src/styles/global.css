@@ -266,6 +266,7 @@ blockquote {
 }
 .hero-art {
   position: relative;
+  z-index: 1;
 }
 .hero-art > * {
   position: absolute;
@@ -313,6 +314,10 @@ blockquote {
 .vine img {
   width: calc(100% + 600px);
   max-width: none;
+}
+/* Starts behind the photo, so it grows out from the rounded corner. */
+.hero .vine {
+  left: -148px;
 }
 .hero-home .vine {
   bottom: 34px;
