@@ -8,17 +8,75 @@ import { photos } from '../photos';
   <h1 class="sr-only">Gallery</h1>
   <ul class="gallery">
     {
-      photos.gallery.map((src, i) => (
+      photos.gallery.map(({ src, alt }, i) => (
         <li>
-          <Image
-            {src}
-            alt={`CanHelp mission photo ${i + 1}`}
-            widths={[Math.min(480, src.width), Math.min(1000, src.width)]}
-            sizes="(min-width: 810px) 240px, 100vw"
-            loading={i < 8 ? 'eager' : 'lazy'}
-          />
+          <button class="print" type="button" aria-label={`Open photo ${i + 1}: ${alt}`}>
+            <Image
+              {src}
+              {alt}
+              widths={[320, 480, 640, 1000].map((w) => Math.min(w, src.width))}
+              sizes="(min-width: 810px) 220px, calc(50vw - 44px)"
+              loading={i < 8 ? 'eager' : 'lazy'}
+            />
+          </button>
         </li>
       ))
     }
   </ul>
+
+  <dialog class="viewer" aria-label="Photo viewer">
+    <div class="print"><img alt="" /></div>
+    <div class="viewer-bar">
+      <button class="btn soft" type="button" data-step="-1">Previous</button>
+      <p aria-live="polite"><span></span><span class="sr-only"></span></p>
+      <button class="btn soft" type="button" data-step="1">Next</button>
+    </div>
+    <button class="viewer-close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+    </button>
+  </dialog>
 </Base>
+
+<script>
+  const prints = [...document.querySelectorAll<HTMLButtonElement>('.gallery button')];
+  const viewer = document.querySelector<HTMLDialogElement>('.viewer')!;
+  const photo = viewer.querySelector('img')!;
+  const [count, words] = viewer.querySelectorAll('p span');
+  let current = 0;
+
+  const show = (index: number) => {
+    current = (index + prints.length) % prints.length;
+    const small = prints[current].querySelector('img')!;
+    // The small copy is already loaded, so it stands in until the sharp one arrives.
+    photo.style.backgroundImage = `url("${small.currentSrc || small.src}")`;
+    photo.width = Number(small.getAttribute('width'));
+    photo.height = Number(small.getAttribute('height'));
+    photo.style.setProperty('--ratio', String(photo.width / photo.height));
+    photo.sizes = '100vw';
+    photo.srcset = small.srcset;
+    photo.src = small.src;
+    photo.alt = small.alt;
+    count.textContent = `${current + 1} of ${prints.length}`;
+    words.textContent = `: ${small.alt}`;
+  };
+  prints.forEach((print, i) =>
+    print.addEventListener('click', () => {
+      show(i);
+      viewer.showModal();
+    }),
+  );
+  viewer.querySelectorAll<HTMLElement>('[data-step]').forEach((button) =>
+    button.addEventListener('click', () => show(current + Number(button.dataset.step))),
+  );
+  viewer.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') show(current + 1);
+    if (event.key === 'ArrowLeft') show(current - 1);
+  });
+  viewer.addEventListener('click', (event) => event.target === viewer && viewer.close());
+  viewer.querySelector('.viewer-close')!.addEventListener('click', () => viewer.close());
+  // Leave the page at the photo that was last open.
+  viewer.addEventListener('close', () => {
+    prints[current].focus({ preventScroll: true });
+    prints[current].scrollIntoView({ block: 'nearest' });
+  });
+</script>

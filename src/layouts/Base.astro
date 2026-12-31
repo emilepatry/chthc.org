@@ -1,10 +1,12 @@
 ---
 import '../styles/global.css';
+import '../styles/scrapbook.css';
 import logo from '../assets/img/logo.png';
 import { getImage } from 'astro:assets';
 import Nav from '../components/Nav.astro';
 import SupportCta from '../components/SupportCta.astro';
 import Footer from '../components/Footer.astro';
+import Hearts from '../components/Hearts.astro';
 import { production, url } from '../site';
 
 interface Props {
@@ -41,14 +43,18 @@ const touchIcon = await getImage({ src: logo, width: 180, format: 'png' });
     <link rel="apple-touch-icon" href={touchIcon.src} />
     <link rel="preload" as="font" type="font/woff2" href={url('/fonts/rubik-var.woff2')} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={url('/fonts/quando-400.woff2')} crossorigin />
+    <script is:inline>
+      // The vine grows in once per visit, not on every page.
+      try {
+        if (!sessionStorage.getItem('grown')) document.documentElement.classList.add('growing');
+        sessionStorage.setItem('grown', '1');
+      } catch {}
+    </script>
     <Fragment
       set:html={`<style>${[
         ['Quando', 'normal', '400', 'quando-400'],
         ['Rubik', 'normal', '300 900', 'rubik-var'],
         ['Rubik', 'italic', '300 900', 'rubik-italic-var'],
-        ['Inter', 'normal', '400', 'inter-400'],
-        ['Inter', 'normal', '500', 'inter-500'],
-        ['Inter', 'normal', '600', 'inter-600'],
       ]
         .map(
           ([family, style, weight, file]) =>
@@ -58,11 +64,13 @@ const touchIcon = await getImage({ src: logo, width: 180, format: 'png' });
     />
   </head>
   <body>
+    <a class="skip btn" href="#content">Skip to content</a>
     <Nav path={path} />
-    <main>
+    <main id="content" tabindex="-1">
       <slot />
       {closing && <SupportCta page={path.slice(1) || 'home'} />}
     </main>
     {closing && <Footer underline={path !== '/'} />}
+    <Hearts />
   </body>
 </html>

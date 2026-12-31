@@ -1,0 +1,473 @@
+What each photo shows, for people who use a screen reader.
+One line per photo: folder/number, a colon, then a short description.
+A photo without a line here still works. It just gets a plain "CanHelp photo" instead.
+
+mission-photos/001: Two volunteers in scrubs with their arms around each other in front of a blue wall
+mission-photos/002: A smiling volunteer holding up a stack of patient forms and a clipboard
+mission-photos/003: Two masked volunteers taking a seated man's details at a desk
+mission-photos/004: Five team members in colourful surgical caps standing under a map on a yellow wall
+mission-photos/005: A patient in a dental chair looking at their teeth in a hand mirror
+mission-photos/006: A tall young man and a volunteer in a colourful cap smiling outdoors
+mission-photos/007: Close-up of a patient's upper teeth held open with gloved hands
+mission-photos/008: A woman in a red shirt smiling at her teeth on her phone
+mission-photos/009: Close-up of a patient's front teeth from the side
+mission-photos/010: A patient lying back with a green dental dam and protective glasses
+mission-photos/011: A woman with short curly hair beside a masked volunteer in a colourful cap
+mission-photos/012: A masked volunteer in a red cap holding a baby in yellow
+mission-photos/013: Gloved hands taking a dental impression of a patient
+mission-photos/014: Two masked volunteers taking a seated man's details at a desk
+mission-photos/015: Six team members in patterned surgical caps, posing together
+mission-photos/016: A volunteer in a colourful cap working on a denture at an outdoor table
+mission-photos/017: Hands trimming a plaster model of teeth
+mission-photos/018: A dentist treating a patient while a volunteer looks on
+mission-photos/019: Before and after: a gap in a patient's upper teeth, then the gap filled
+mission-photos/020: Two volunteers in caps and masks treating a patient in a dental chair
+mission-photos/021: Three friends from the team smiling at an evening gathering
+mission-photos/022: Before and after: a gap in the front teeth, then the finished repair
+mission-photos/023: A volunteer at an outdoor worktable, watched by a group of children
+mission-photos/024: Two volunteers in colourful caps leaning in to treat a patient
+mission-photos/025: Close-up of worn upper teeth before treatment
+mission-photos/026: Close-up of a patient's upper and lower teeth during treatment
+mission-photos/027: A patient lying back and smiling widely
+mission-photos/028: A young man in a dental bib grinning at his teeth in a hand mirror
+mission-photos/029: A patient in protective glasses looking into a mirror in the dental chair
+mission-photos/030: Close-up of a bright, even smile
+mission-photos/031: A young man in a green and white jersey looking at his teeth in a mirror
+mission-photos/032: Two masked volunteers in matching colourful caps, leaning together
+mission-photos/033: A volunteer giving two thumbs up beside a patient being treated
+mission-photos/034: Close-up of a wide gap in a patient's upper teeth
+mission-photos/035: Close-up of new front teeth filling the gap
+mission-photos/036: A volunteer preparing a set of teeth for an older patient
+mission-photos/037: The team standing behind the big coloured letters of the Pancho Mateo sign
+mission-photos/038: Close-up of a patient's upper teeth, one of them badly decayed
+
+gallery/001: Farm fields under a bright blue sky with small clouds
+gallery/002: A volcano in the mist behind a domed church
+gallery/003: A dentist treating a patient while two colleagues watch
+gallery/004: A printed list of clinic rules about focus, hand washing and teamwork
+gallery/005: A volcano at dusk behind rooftops and a domed church
+gallery/006: Blue mountains above a dark pine forest
+gallery/007: A beaded lizard ornament among the leaves of a jade plant
+gallery/008: People in the yard of a concrete building, with tires and planks laid out
+gallery/009: A sign reading: Me? Crazy? I should get down off this unicorn and slap you
+gallery/010: A page of a book about the great theatre of life
+gallery/011: A hand pointing at the latch of a ValueKlave sterilizer
+gallery/012: A Tibetan-style monastery with a monk in red robes in front
+gallery/013: Two volunteers in red shirts talking beside a patient on a table
+gallery/014: A sterilizer on a crowded clinic shelf
+gallery/015: Houses on tall stilts above a river, with boats tied below
+gallery/016: The towers of Angkor Wat in silhouette at dusk
+gallery/017: A volunteer unfolding a portable dental chair while others watch
+gallery/018: A field of sunflowers, most still to open
+gallery/019: A hillside monastery with prayer flags down the slope
+gallery/020: Angkor Wat in silhouette, framed by branches
+gallery/021: A monk in red robes sharing tea with guests
+gallery/022: Volunteers in blue gowns treating a patient by a painted wall
+gallery/023: Rows of patterned cloth for sale at a market
+gallery/024: Two people helping each other across a rocky stream
+gallery/025: A volunteer loading a sterilizer by a window
+gallery/026: A roadside food stall with bowls of snacks
+gallery/027: A person poling a green boat along a brown river
+gallery/028: Boats moored by a riverbank with stilt houses behind
+gallery/029: A volunteer in a cap and mask setting out instruments
+gallery/030: A loaded tuk-tuk on a dusty road
+gallery/031: Heavy clouds over a lake at twilight
+gallery/032: Sunrise behind Angkor Wat, reflected in the water
+gallery/033: A dentist with a headlamp treating a boy by a window
+gallery/034: An ornate red and gold temple gate with flags
+gallery/035: A sterilizer packed beside suitcases on a wooden floor
+gallery/036: A battered metal equipment case with a strip of pink tape
+gallery/037: A volunteer treating a patient lying on a table in a bright room
+gallery/038: The latch and open door of a ValueKlave sterilizer
+gallery/039: Volunteers setting up folding dental chairs in a classroom
+gallery/040: Close-up of a back tooth seen in a dental mirror
+gallery/041: People in a street hung with coloured lights at night
+gallery/042: A calm sea at dawn with pink clouds on the horizon
+gallery/043: A wide valley seen from a green hillside
+gallery/044: A row of carved stone guardians at Angkor
+gallery/045: A green valley seen from a monastery roof
+gallery/046: Five people posing at an event in front of a banner
+gallery/047: Close-up of cavities on the back of a patient's front teeth
+gallery/048: A children's book open at a page about sharing love
+gallery/049: A gloved hand holding a child's mouth open to show the lower teeth
+gallery/050: A tall pine in silhouette beside a lake
+gallery/051: A brightly painted wooden building with mountains behind
+gallery/052: Birds resting on rocks in a calm blue bay
+gallery/053: Tall leafy plants beside a shaded pond
+gallery/054: Two people seen from behind, sitting on a bench by a hedge
+gallery/055: A boy beside a red tuk-tuk full of children
+gallery/056: A monk with a rider on horseback in a green valley
+gallery/057: A young monk in red robes sitting at a table
+gallery/058: A group sitting together under a large tree
+gallery/059: Four close-ups of a patient's front teeth before and after treatment
+gallery/060: A dentist treating a patient while an assistant stands by
+gallery/061: Two dental chairs in use in a yellow room
+gallery/062: A monk in red robes walking through a rocky mountain valley
+gallery/063: A white tabletop sterilizer with its door closed
+gallery/064: Colourful stilt houses along a wide river
+gallery/065: A stream of bats crossing the evening sky by a cliff
+gallery/066: A sterilizer with trays and a water distiller on a desk
+gallery/067: A volunteer treating a patient beside an open equipment case
+gallery/068: A boat leaving a wake past stilt houses in low sun
+gallery/069: Volunteers in blue gowns at work in a crowded tent clinic
+gallery/070: White cow statues in front of a temple under a blue sky
+gallery/071: Shelves of labelled bins full of dental supplies
+gallery/072: A volunteer washing instruments at a sink
+gallery/073: A volunteer teaching a child in front of a seated group of children
+gallery/074: A volunteer at an outdoor worktable, watched by a group of children
+gallery/075: A patient in protective glasses looking into a mirror in the dental chair
+gallery/076: A dentist wearing magnifying glasses treating a patient by a window
+gallery/077: A frame filled with dozens of tiny worry dolls
+gallery/078: Three women smiling at a restaurant table
+gallery/079: A cartoon print of a crowd of doctors and surgeons
+gallery/080: A dentist at work in a large hall, on a Villa Nueva broadcast
+gallery/081: A dentist treating a girl's teeth
+gallery/082: Two masked volunteers taking a seated man's details at a desk
+gallery/083: Purple flowers hanging in long clusters
+gallery/084: A bowl of painted stones, pine cones and driftwood
+gallery/085: A red heart-shaped stone patterned with circles
+gallery/086: A heart-shaped stone painted with a colourful tree
+gallery/087: A heart-shaped stone painted with a rhinoceros
+gallery/088: A grey and white marble heart
+gallery/089: Worry dolls arranged in a circle like flower petals
+gallery/090: Blue-gloved hands working on a tooth under a bright light
+gallery/091: Two volunteers in blue scrubs hugging
+gallery/092: Three team members posing in a stone courtyard
+gallery/093: A boy in the dental chair looking up
+gallery/094: Close-up of chipped upper front teeth
+gallery/095: A dentist with a headlamp treating a patient by a window
+gallery/096: Close-up of a patient's open mouth from the side
+gallery/097: A patient giving a peace sign while being treated
+gallery/098: A knitted owl pot cover on green tissue, with a thank-you card
+gallery/099: Two handheld dental curing lights and their stand on bubble wrap
+gallery/100: A patient lifting their lip to show a decayed front tooth
+gallery/101: A printed newsletter page titled Dr. Houston's Chronicles
+gallery/102: A small boy in orange waving on a pebble beach
+gallery/103: A mural of a shouting face with swirling golden hair
+gallery/104: An empty clinic room with a folding chair and patterned tiles
+gallery/105: Two women taking a selfie on a busy street in China
+gallery/106: A plaque reading: They say friends are hard to find. Luckily I know where you are
+gallery/107: A speaker on stage beside a large slide of two people smiling
+gallery/108: A volunteer holding a patient's arm with a small bandage
+gallery/109: A row of packed suitcases along a hallway
+gallery/110: A carved wooden figure with a sun-shaped head
+gallery/111: Dozens of parked motorbikes on a sunny street
+gallery/112: Two blue and yellow macaws leaning together
+gallery/113: The sun setting behind palm trees
+gallery/114: A schoolgirl in a navy uniform smiling in a schoolyard
+gallery/115: A sign reading: Stay wild at heart
+gallery/116: Equipment cases lined up on a white cabinet
+gallery/117: A boy in a red T-shirt with his hand on his hip
+gallery/118: Six boys grinning by a green door
+gallery/119: A street with a tooth-shaped sign outside a dental office
+gallery/120: Two walkers in matching scarves at a Light the Night fundraiser
+gallery/121: Close-up of back teeth with silver fillings
+gallery/122: Metal straws for sale in a tin
+gallery/123: A woman carrying a child, talking with a volunteer in the clinic
+gallery/124: A woman in sunglasses sipping a colourful drink
+gallery/125: A large black suitcase, packed and zipped
+gallery/126: The sun above a snowy mountain ridge and forest
+gallery/127: Luggage and folding tables in a room being set up as a clinic
+gallery/128: A young man and a volunteer smiling together
+gallery/129: A line of monks in orange robes walking along a street
+gallery/130: A volunteer behind a folding chair turned into a dental chair, its feet raised on bricks
+gallery/131: Two barefoot children laughing on a turquoise porch
+gallery/132: A pink and purple sunset over a lake
+gallery/133: Giant tree roots growing over a stone temple
+gallery/134: A maple leaf sculpture painted with Captain Canuck
+gallery/135: A patient in a yellow shirt and striped socks resting in a dental chair
+gallery/136: Three people riding one motorbike in dappled shade
+gallery/137: Close-up of upper teeth from the side after treatment
+gallery/138: Close-up of a patient's repaired front teeth
+gallery/139: A market stall piled high with clothes and scarves
+gallery/140: A woman holding a small grey dog
+gallery/141: Two black suits with red checked scarves on display
+gallery/142: A dark blue sunset over the sea
+gallery/143: Schoolchildren in uniform playing in a yard
+gallery/144: Prayer flags strung from a white stone tower
+gallery/145: A dentist holding instruments over a patient lying back
+gallery/146: Orange and gold clouds at sunset
+gallery/147: A sign reading: Enjoy the little things
+gallery/148: Three women waiting on a bench outside the clinic
+gallery/149: Red and white maple leaf ornaments
+gallery/150: Three little girls standing on a doorstep
+gallery/151: A clinic counter with a sterilizer and rows of supplies
+gallery/152: A vintage poster reading: Do as your dentist tells you
+gallery/153: A smiling girl in yellow holding a school bag
+gallery/154: A stone tile reading: Carpe Diem
+gallery/155: A volunteer laughing on a bus with a basket on their lap
+gallery/156: A stone statue of a four-armed figure under a tree
+gallery/157: Close-up of decayed back teeth in a patient's mouth
+gallery/158: Dentists' street signs in Khmer and English
+gallery/159: A toddler in red playing with a bowl on the pavement
+gallery/160: A speaker beside a slide that reads: Integrity is everything
+gallery/161: A handwritten list of advice for a happy life
+gallery/162: A pond seen through trees
+gallery/163: Close-up of back teeth with old silver fillings
+gallery/164: A small dog resting outside a shuttered shop
+gallery/165: A patient opening wide to show repaired front teeth
+gallery/166: A volunteer beside a table of instruments by a window
+gallery/167: A white stupa beside a winding road and green hills
+gallery/168: A silver portable dental unit with its power cord
+gallery/169: A dentist and a patient hugging after treatment
+gallery/170: A healthy eating poster showing the food groups
+gallery/171: A small dental device with a screen, on bubble wrap
+gallery/172: A schoolgirl with braids smiling by a railing
+gallery/173: Dental instruments sealed in a sterilization pouch
+gallery/174: Close-up of a sterilizer's door latch
+gallery/175: A woman in woven clothing carrying a bundle on her head down a cobbled street
+gallery/176: A metal equipment case with a cooling fan
+gallery/177: Two portable dental units on a counter
+gallery/178: A sign reading: Be strong and courageous
+gallery/179: Close-up of a decayed back tooth beside a dental mirror
+gallery/180: A small instrument tray and parts on a wooden table
+gallery/181: Vines covering the trunk of an old tree
+gallery/182: Tangled roots and vines at the foot of an old tree
+gallery/183: A divided box full of small dental burs and brushes
+gallery/184: A cordless root canal motor with its manual and charger
+gallery/185: A van packed to the roof with luggage
+gallery/186: A little girl in green standing on pebbles
+gallery/187: A patient lifting their lip to show a decayed front tooth
+gallery/188: A speaker beside a handwritten slide about being happy
+gallery/189: A large rusted metal globe sculpture
+gallery/190: A child standing in front of a dress shop window
+gallery/191: A plush orange toy with big teeth holding a toothbrush
+gallery/192: An Ultramat dental mixing machine
+gallery/193: A quotation by Arundhati Roy on a phone screen
+gallery/194: A colourful mural of a bearded face
+gallery/195: A young woman holding a baby in red trousers
+gallery/196: Two team members smiling beside a sterilizer in a kitchen
+gallery/197: The whole clinic team posing together in scrubs
+gallery/198: A volunteer kneeling beside a little girl in a pink dress
+gallery/199: A volunteer showing a patient their teeth in a mirror
+gallery/200: A giant flower display spelling out Let Hope Bloom
+gallery/201: A plaque in four languages: Life is nothing without friendship
+gallery/202: A lake ringed by volcanoes under a blue sky
+gallery/203: Fridge magnets spelling out: Ontario dentists rock
+gallery/204: Three goats drinking by the side of a road
+gallery/205: A patient in a woven shawl and a volunteer with their arms around each other
+gallery/206: Close-up of a back tooth being treated
+gallery/207: A volunteer waving beside a red wall on a cobbled street
+gallery/208: Close-up of worn lower teeth
+gallery/209: A volunteer talking to schoolchildren seated along an outdoor table
+gallery/210: Weathered stone statues lining a causeway at Angkor
+gallery/211: A volunteer waving beside a red wall on a cobbled street
+gallery/212: A long stone wall carved with rows of figures at Angkor
+gallery/213: Two women smiling in front of an orange sunset over the water
+gallery/214: Volunteers and young people riding together in an open truck
+gallery/215: A patient in the dental chair showing their front teeth
+gallery/216: A poster of a girl in flying goggles, with a cheeky quotation
+gallery/217: A black sock with a cheeky slogan about getting things done
+gallery/218: Two dental handpieces marked with pink tape
+gallery/219: A mosquito net folded into its round black bag
+gallery/220: A pink sunset over a lake ringed with pine trees
+gallery/221: A birthday card with a drawing of a woman meditating
+gallery/222: A narrow street with balconies and mountains behind
+gallery/223: A small figurine waving from a window ledge
+gallery/224: Two volunteers in scrubs having breakfast on a terrace
+gallery/225: An Ultramat 2 dental mixing machine on a tiled floor
+gallery/226: A printed map of Lake Atitlán
+gallery/227: A small dental device with a screen, and its cable in a bag
+gallery/228: A card reading: Well behaved women rarely make history
+gallery/229: A handheld dental light with its cable on bubble wrap
+gallery/230: Two friends smiling together in a kitchen
+gallery/231: A well-used sterilizer marked with pink tape
+gallery/232: A blue T-shirt reading: The answer is to try and help others. Terry Fox
+gallery/233: A sugar packet reading, in four languages: Life is nothing without friendship
+gallery/234: A pack of CaviWipes disinfecting wipes
+gallery/235: Bags and suitcases, some marked with pink tape, lined up by a wall
+gallery/236: A card reading: Joy is the simplest form of gratitude
+gallery/237: A sign with a crown reading: Become anxious and give in
+gallery/238: A round vase painted with birds and leaves
+gallery/239: A case of dental handpieces marked with pink tape
+gallery/240: Two friends smiling, heads together
+gallery/241: Three clinic team members smiling in a treatment room
+gallery/242: A monk in red robes holding up a small toy and smiling
+gallery/243: Two friends smiling at a party
+gallery/244: A smiling woman holding a toy figure with its arms in the air
+gallery/245: A tall arrangement of red roses, lilies and a sunflower
+gallery/246: A drawing of the Earth piled with waste: We should not go back to normal, because normal was the problem
+gallery/247: A small dog wearing a Canada bandana
+gallery/248: Two people smiling together for a selfie
+gallery/249: A man in a straw hat playing the guitar
+gallery/250: A long stone staircase up to a monastery under a deep blue sky
+gallery/251: A woman and a girl selling vegetables at a market
+gallery/252: An older person in a checked scarf, smiling gently
+gallery/253: A woman selling greens spread out on the ground at a market
+gallery/254: A small dog in a knitted hat and sweater on wooden steps
+gallery/255: People buying and selling food at an open-air market
+gallery/256: Gloved hands showing a patient's upper teeth
+gallery/257: A view over tin rooftops and trees
+gallery/258: Skulls and bones kept behind glass at a memorial
+gallery/259: A child's mouth held open to show the lower teeth
+gallery/260: Two monkeys sitting on a tiled ledge
+gallery/261: Volunteers in patterned scrubs treating a patient in a clinic
+gallery/262: A volunteer in a mask and face shield making a heart with gloved hands
+gallery/263: A laughing volunteer in a sun hat sorting instruments outdoors
+gallery/264: Close-up of decayed upper teeth
+gallery/265: Four volunteers with their arms in the air in an open truck
+gallery/266: Four volunteers cheering in the back of an open truck
+gallery/267: A bowl of painted stones, pine cones and driftwood, seen from above
+gallery/268: A bowl of keepsake stones, three of them reading Live, Love and Laugh
+gallery/269: An Italian greeting card of two friends hugging
+gallery/270: Monks in orange robes walking down a town street
+gallery/271: A person bending down among stones beside a palm
+gallery/272: A dentist preparing to treat a patient in a woven skirt
+gallery/273: Close-up of decayed upper teeth held open with gloved hands
+gallery/274: A patient wearing a blue dental dam and protective glasses
+gallery/275: Two women making tortillas on a large round griddle
+gallery/276: Two friends smiling, heads together, in a crowd
+gallery/277: A toddler in a knitted hat leaning against a wall
+gallery/278: A person laughing from a top bunk behind a curtain
+gallery/279: A volunteer in blue scrubs treating a patient
+gallery/280: A volunteer and a young patient smiling together
+gallery/281: A dentist in a patterned cap treating a patient
+gallery/282: A volunteer in blue scrubs leaning in to treat a patient
+gallery/283: Close-up of front teeth with a gap between them, before treatment
+gallery/284: Close-up of front teeth with the gap closed, after treatment
+gallery/285: A dentist with their hands on a young patient's shoulders after treatment
+gallery/286: Two volunteers treating a patient, seen from above
+gallery/287: A volunteer in blue scrubs treating a patient under a lamp
+gallery/288: A volunteer wearing magnifying glasses treating a patient
+gallery/289: A Keep Calm sign in English and Spanish asking guests to use the bin
+gallery/290: Volunteers with backpacks and suitcases on a cobbled street
+gallery/291: A volunteer wheeling a suitcase marked with pink tape along a street
+gallery/292: A group of schoolchildren in uniform, one with a finger to their lips
+gallery/293: A small boy in school uniform on a long veranda
+gallery/294: A tray of dental instruments on a patterned floor
+gallery/295: A street pole tangled with hundreds of cables
+gallery/296: A volunteer sitting on a mat trimming green beans
+gallery/297: A volunteer wheeling a suitcase marked with pink tape along a street
+gallery/298: Folding dental chairs and equipment in a room opening onto a garden
+gallery/299: Pink and white lotus buds for sale at a flower stall
+gallery/300: A portable dental unit with its hoses, on a wooden bench
+gallery/301: Two small children standing by a green wooden house
+gallery/302: A boy and a volunteer sitting arm in arm in an open truck
+gallery/303: Three volunteers smiling among luggage in the back of a truck
+gallery/304: A volunteer in navy scrubs beside a folding dental chair
+gallery/305: Two volunteers joking around while setting up the clinic
+gallery/306: A volunteer in navy scrubs unpacking at the clinic
+gallery/307: Two volunteers unpacking supplies in the clinic
+gallery/308: Three volunteers outside the bright blue Amigitos building
+gallery/309: Volunteers walking towards the bright blue Amigitos building
+gallery/310: Volunteers riding in the back of a covered truck
+gallery/311: A volunteer carrying two boxes into the clinic
+gallery/312: Four masked team members standing arm in arm
+gallery/313: A dentist with a headlamp leaning over a patient beside a portable unit
+gallery/314: A dentist in a face shield reaching for an instrument
+gallery/315: A dentist in pink scrubs and a face shield at work
+gallery/316: The sun setting over the sea beyond a grassy shore
+gallery/317: A volunteer in pink scrubs looking down at a resting dog
+gallery/318: A volunteer in pink scrubs petting a dog
+gallery/319: Children playing outside the bright blue Amigitos building
+gallery/320: A woman in a long dress walking through a restaurant at night
+gallery/321: Two women smiling at a restaurant table
+gallery/322: A volunteer and a dog on a shady path
+gallery/323: A tan dog asleep on the pavement
+gallery/324: The sun setting over the sea beyond dark rocks
+gallery/325: Two women smiling in front of a bright orange sunset
+gallery/326: Four team members squeezed into a selfie
+gallery/327: Three team members smiling outside the Amigitos building
+gallery/328: Three women smiling outside the Amigitos building
+gallery/329: The sun setting over the sea beyond dark rocks
+gallery/330: A volunteer with a painted face hugging a small child
+gallery/331: Four smiling team members in the clinic
+gallery/332: Spiky pink flowers with dark leaves
+gallery/333: A volunteer wearing a headlamp, looking out from an open truck
+gallery/334: A dog asleep in the sun by a wooden table
+gallery/335: A small brown and white dog on a red floor
+gallery/336: Two people playing a game of stacked wooden blocks
+gallery/337: Volunteers setting up a dental chair in a room with painted palm trees
+gallery/338: Three volunteers beside a sterilizer
+gallery/339: Four team members in a clinic with a giraffe painted on the wall
+gallery/340: A volunteer stepping out of a door marked Dental
+gallery/341: A volunteer in a doorway, with palm trees beyond
+gallery/342: Young people riding together in an open truck
+gallery/343: Volunteers and young people smiling on a truck ride
+gallery/344: Two team members sitting side by side in an open truck
+gallery/345: A volunteer with an arm around a boy in an open truck
+gallery/346: Volunteers boarding a brightly painted open truck
+gallery/347: Two volunteers at work in a blue room with a painted palm tree
+gallery/348: A group of young people waving from an open truck
+gallery/349: A volunteer and a boy smiling together
+gallery/350: Two volunteers treating a patient in a bright blue clinic
+gallery/351: A patient being treated in a blue room under a thatched roof
+gallery/352: Two volunteers treating a patient by a sunny window
+gallery/353: Volunteers at work beside a painted palm tree and monkey
+gallery/354: Five team members posing under a painted palm tree and monkey
+gallery/355: A full truck of volunteers and young people, some waving
+gallery/356: A patient having a tooth treated through a green dental dam
+gallery/357: Close-up of repaired upper front teeth
+gallery/358: The blue tour truck parked under trees on a sandy lot
+gallery/359: A boy and a volunteer smiling in an open truck
+gallery/360: A handwritten list of advice on living well
+gallery/361: A dentist treating a patient through a green dental dam
+gallery/362: A person repairing electrical parts on the floor
+gallery/363: A volunteer working on a portable dental unit
+gallery/364: A cartoon of a boy and his dog on a dock, about having real friends
+gallery/365: A patient smiling with their eyes closed
+gallery/366: A dentist and helpers treating a patient in a yellow room
+gallery/367: A young man and a volunteer in front of a painted heart mural
+gallery/368: A dentist treating a patient while a young helper holds the light
+gallery/369: A person paddleboarding at sunset
+gallery/370: A dentist and helpers treating a patient on a red folding chair
+gallery/371: A volunteer on horseback
+gallery/372: A person kayaking on calm water
+gallery/373: A young man and a volunteer in front of the Centro de Salud mural
+gallery/374: A woman standing in front of a chalk drawing of strong arms
+gallery/375: A quotation about answering rudeness with kindness
+gallery/376: Families waiting on a shaded porch outside the clinic
+gallery/377: A little girl standing by a blue door
+gallery/378: A woman sitting in the middle of a mountain road
+gallery/379: A smiling volunteer in green scrubs holding up a chocolate ice cream bar
+gallery/380: A young man and a volunteer arm in arm by a blue wall
+gallery/381: A volunteer at an outdoor worktable, watched by a group of children
+gallery/382: A patient in protective glasses looking into a mirror in the dental chair
+gallery/383: Two masked volunteers taking a seated man's details at a desk
+gallery/384: A volunteer preparing a set of teeth for an older patient
+gallery/385: A young man in a dental bib grinning at his teeth in a hand mirror
+gallery/386: Close-up of a wide gap in a patient's upper teeth
+gallery/387: Close-up of new front teeth filling the gap
+gallery/388: Close-up of a patient's upper teeth, one of them badly decayed
+gallery/389: The team standing behind the big coloured letters of the Pancho Mateo sign
+gallery/390: Close-up of worn upper teeth before treatment
+gallery/391: Close-up of a patient's upper and lower teeth during treatment
+gallery/392: A young patient's smile with a broken front tooth, before treatment
+gallery/393: A young patient smiling with a repaired front tooth
+gallery/394: Close-up of repaired upper front teeth
+gallery/395: Before and after: a gap in the front teeth, then the finished repair
+gallery/396: Before and after: missing upper teeth, then the finished replacement
+gallery/397: A tall young man and a volunteer in a colourful cap smiling outdoors
+gallery/398: A patient in a dental chair looking at their teeth in a hand mirror
+gallery/399: Before and after: a gap in a patient's upper teeth, then the gap filled
+gallery/400: A volunteer in a colourful cap working on a denture at an outdoor table
+gallery/401: Close-up of a patient's upper teeth held open with gloved hands
+gallery/402: A patient lifting their lip to show gaps in their upper teeth
+gallery/403: Close-up of a patient's lower teeth
+gallery/404: A dental impression being taken of a patient's upper teeth
+gallery/405: Close-up of a bright, even smile
+gallery/406: A woman in a red shirt smiling at her teeth on her phone
+gallery/407: Close-up of a patient's front teeth from the side
+gallery/408: A patient lying back with a green dental dam and protective glasses
+gallery/409: A young man in a green and white jersey looking at his teeth in a mirror
+gallery/410: Two volunteers in scrubs with their arms around each other in front of a blue wall
+gallery/411: A woman with short curly hair beside a masked volunteer in a colourful cap
+gallery/412: A smiling volunteer holding up a stack of patient forms and a clipboard
+gallery/413: Five team members in colourful surgical caps standing under a map on a yellow wall
+gallery/414: A masked volunteer in a red cap holding a baby in yellow
+gallery/415: Two volunteers in caps and masks treating a patient in a dental chair
+gallery/416: Two masked volunteers in matching colourful caps, leaning together
+gallery/417: Gloved hands taking a dental impression of a patient
+gallery/418: A volunteer giving two thumbs up beside a patient being treated
+gallery/419: Two masked volunteers taking a seated man's details at a desk
+gallery/420: Six team members in patterned surgical caps, posing together
+gallery/421: Three friends from the team smiling at an evening gathering
+gallery/422: Two volunteers in colourful caps leaning in to treat a patient
+gallery/423: Hands trimming a plaster model of teeth
+gallery/424: A dentist treating a patient while a volunteer looks on
+gallery/425: Two volunteers hugging by a blue gate
+gallery/426: A sign above a toilet about saving water
+gallery/427: Mirror stickers about saving water: every drop counts
+gallery/428: An Eco One cleaning kit with vinegar on a clinic counter
+gallery/429: A paper towel dispenser reading, in Portuguese: Sustainability is a matter of attitude
+gallery/430: A dental impression being taken of a patient's upper teeth

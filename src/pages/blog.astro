@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Video from '../components/Video.astro';
+import Letters from '../components/Letters.astro';
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import { url } from '../site';
 import banner from '../assets/img/blog-banner.png';
 import pin from '../assets/img/push-pin.png';
@@ -16,14 +18,9 @@ import friendship from '../assets/img/friendship-plaque.png';
 import integrity from '../assets/img/integrity-plaque.jpg';
 import flowerRight from '../assets/img/flower-right.png';
 
-const reflections = [
-  { title: 'Volunteer reflection', by: 'by Maria Gloria Andrade Lasso', file: 'reflection-maria-gloria-andrade-lasso' },
-  { title: 'Volunteer reflection', by: 'by Trenton MacKenzie-Armes', file: 'reflection-trenton-mackenzie-armes' },
-  { title: 'Volunteer reflection', by: 'by Dr. Midori Yokoyama, PHD, MBA', file: 'reflection-midori-yokoyama' },
-  { title: 'Volunteer reflection', by: 'by Bobbie Dryburgh', file: 'reflection-bobbie-dryburgh' },
-  { title: 'Campaign comments', by: 'by Angelica de Leon Arteaga', file: 'campaign-comments-angelica-de-leon-arteaga' },
-  { title: 'Student reflection', by: 'A life-changing experience', file: 'student-reflection' },
-];
+const letters = (await getCollection('letters'))
+  .filter(({ id }) => id !== '000-louann-visconti')
+  .sort((a, b) => a.id.localeCompare(b.id));
 ---
 
 <Base path="/blog">
@@ -31,7 +28,7 @@ const reflections = [
     <Image src={banner} alt="Dr. Laurie Houston" widths={[800, 1440, 2160, 2880].filter((w) => w <= banner.width)} sizes="100vw" loading="eager" />
   </div>
 
-  <section class="peach letter-page">
+  <section class="peach letter-page" data-desk>
     <div class="keepsakes left">
       <Image src={plant} alt="" width={187} densities={[1, 2]} />
       <Image src={note} alt="A handwritten note" width={132} densities={[1, 2]} />
@@ -71,18 +68,53 @@ const reflections = [
     <h2>Testimonial reflections</h2>
     <ul class="wrap tiles reflections">
       {
-        reflections.map(({ title, by, file }) => (
+        letters.map(({ id, data: { title, name, unsigned, original } }) => (
           <li>
             <div>
               <h3>{title}</h3>
-              <p>{by}</p>
+              <p>{unsigned ? name : `by ${name}`}</p>
             </div>
-            <a class="pill" href={url(`/files/${file}.pdf`)} target="_blank" aria-label={`Read more: ${title}, ${by}`}>Read more</a>
+            <a class="pill" href={original ? url(`/files/${original}`) : undefined} data-letter={id} aria-label={`Read more: ${title}, ${name}`}>Read more</a>
           </li>
         ))
       }
     </ul>
+    <Letters {letters} />
   </section>
 
   <Video class="full" id="QJqask2F9Tg" title="CanHelp Through Healthcare" />
 </Base>
+
+<script>
+  // The keepsakes around Laurie's letter can be picked up and moved. A double click puts one back.
+  document.querySelectorAll<HTMLImageElement>('[data-desk] .keepsakes img').forEach((item) => {
+    item.draggable = false;
+    let x = 0;
+    let y = 0;
+    let from: { x: number; y: number } | null = null;
+    const place = () => (item.style.translate = `${x}px ${y}px`);
+
+    item.addEventListener('pointerdown', (event) => {
+      if (event.button) return;
+      from = { x: event.clientX - x, y: event.clientY - y };
+      item.setPointerCapture(event.pointerId);
+      item.classList.add('held');
+    });
+    item.addEventListener('pointermove', (event) => {
+      if (!from) return;
+      x = event.clientX - from.x;
+      y = event.clientY - from.y;
+      place();
+    });
+    const drop = () => {
+      from = null;
+      item.classList.remove('held');
+    };
+    item.addEventListener('pointerup', drop);
+    item.addEventListener('pointercancel', drop);
+    item.addEventListener('dblclick', () => {
+      x = y = 0;
+      item.style.translate = '';
+    });
+  });
+</script>

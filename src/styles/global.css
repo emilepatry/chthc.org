@@ -14,7 +14,11 @@
   --heading: #1b1b1b;
   --ink: #252525;
   --text: #4f4f4f;
-  --pad: 64px;
+  /* Space above and below a section, and at the sides of the page. */
+  --section: 96px;
+  --gutter: 64px;
+  /* Longest comfortable line of text. */
+  --measure: 66ch;
   --inset: 40px 64px;
 }
 
@@ -63,6 +67,10 @@ img {
 a {
   color: inherit;
   text-decoration: none;
+}
+/* Taps act at once instead of waiting to see if a second one means zoom. */
+:is(a, button, label, input, select, textarea) {
+  touch-action: manipulation;
 }
 button {
   border: 0;
@@ -114,9 +122,29 @@ blockquote {
   clip-path: inset(50%);
 }
 
+/* The first Tab press on a page shows this, to jump past the menu. */
+.skip {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+}
+.skip:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+main:focus {
+  outline: none;
+}
+
 /* Layout */
-.pad {
-  padding: var(--pad);
+.pad,
+.advisor {
+  padding: var(--section) var(--gutter);
+}
+/* Two sections on the same white share one gap instead of adding theirs up. */
+:is(.pad, .advisor):not(.peach, .mint) + .pad:not(.peach, .mint) {
+  padding-top: 0;
 }
 .wrap {
   width: 100%;
@@ -134,6 +162,13 @@ blockquote {
 }
 .stack > .btn {
   align-self: flex-start;
+}
+/* A button is a step away from the words, not another line of them. */
+:is(.stack, .taped, .hero-text) > :is(.btn, .buttons) {
+  margin-top: 8px;
+}
+:is(.card, .bio, .impact, .hero-text) p {
+  max-width: var(--measure);
 }
 .peach {
   background: var(--peach);
@@ -167,8 +202,8 @@ blockquote {
   white-space: nowrap;
 }
 .btn {
-  padding: 12px 16px;
-  border-radius: 8px;
+  padding: 12px 22px;
+  border-radius: 12px;
 }
 .btn.soft {
   background: var(--pink-soft);
@@ -184,10 +219,6 @@ blockquote {
 .pill {
   padding: 10px;
   border-radius: 50px;
-}
-.pill:hover {
-  background: var(--pink-dark);
-  color: rgb(255 245 250 / 0.7);
 }
 .buttons {
   display: flex;
@@ -207,8 +238,8 @@ blockquote {
 .nav-logo {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 10px 0 10px 10px;
+  gap: 8px;
+  padding: 10px 0;
   color: var(--heading);
   font-weight: 500;
   font-size: 20px;
@@ -225,9 +256,9 @@ blockquote {
 .nav-links a {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 12px 16px;
-  border-radius: 8px;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
 }
 .nav-links .donate {
   margin-left: 16px;
@@ -250,6 +281,7 @@ blockquote {
 }
 .hero-art {
   position: relative;
+  z-index: 1;
 }
 .hero-art > * {
   position: absolute;
@@ -280,7 +312,7 @@ blockquote {
   justify-content: center;
   gap: 16px;
   min-width: 0;
-  padding: 32px;
+  padding: 32px 64px;
 }
 .tablet-only {
   display: none;
@@ -297,6 +329,10 @@ blockquote {
 .vine img {
   width: calc(100% + 600px);
   max-width: none;
+}
+/* Starts behind the photo, so it grows out from the rounded corner. */
+.hero .vine {
+  left: -148px;
 }
 .hero-home .vine {
   bottom: 34px;
@@ -355,6 +391,14 @@ blockquote {
   transform: translateY(calc(-50% + 3px));
 }
 
+/* On the home page the flowers grow out of the coloured band below. */
+.split-taped.planted > .flowers {
+  top: auto;
+  /* 6px deeper, because the drawing has a little empty space under the stems. */
+  bottom: calc(-6px - var(--section));
+  transform: none;
+}
+
 /* Three-photo groups */
 .collage {
   display: grid;
@@ -385,8 +429,8 @@ blockquote {
   align-items: center;
   justify-content: center;
   gap: 24px;
-  min-height: 206px;
-  padding: 32px;
+  min-height: 152px;
+  padding: 28px 32px;
   border-radius: 32px;
   background: var(--peach);
   color: var(--ink);
@@ -426,10 +470,6 @@ blockquote {
     fill 0.1s cubic-bezier(0.4, 0, 1, 1),
     fill-opacity 0.1s cubic-bezier(0.4, 0, 1, 1);
 }
-.video:hover path:first-child {
-  fill: #f00;
-  fill-opacity: 1;
-}
 .video.full {
   aspect-ratio: 16 / 9;
 }
@@ -450,9 +490,6 @@ blockquote {
 .carousel ul:active {
   cursor: grabbing;
 }
-.carousel.vertical ul {
-  flex-direction: column;
-}
 .carousel li {
   flex: 0 0 100%;
   min-width: 0;
@@ -465,7 +502,7 @@ blockquote {
 }
 .arrow {
   position: absolute;
-  top: calc(50% - 20px);
+  top: calc(50% - 22px);
   border-radius: 40px;
   background: rgb(0 0 0 / 0.2);
 }
@@ -475,64 +512,16 @@ blockquote {
 .next {
   right: 20px;
 }
-.vertical .arrow {
-  left: calc(50% - 20px);
-  right: auto;
-  transform: rotate(90deg);
-}
-.vertical .previous {
-  top: 20px;
-}
-.vertical .next {
-  top: auto;
-  bottom: 20px;
-}
-.dots {
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  display: flex;
-  padding: 0 5px;
-  border-radius: 50px;
-  background: rgb(0 0 0 / 0.2);
-  transform: translateX(-50%);
-}
-.vertical .dots {
-  bottom: auto;
-  left: 10px;
-  top: 50%;
-  flex-direction: column;
-  padding: 5px 0;
-  transform: translateY(-50%);
-}
-.dots button {
-  flex: none;
-  padding: 10px 5px;
-}
-.vertical .dots button {
-  padding: 5px 10px;
-}
-.dots button::before {
-  content: '';
-  display: block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #fff;
-  opacity: 0.5;
-  transition: opacity 0.2s;
-}
-.dots [aria-current='true']::before {
-  opacity: 1;
-}
-
 /* Home */
+.values.pad {
+  padding-block: 72px 0;
+}
 .values ul {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 16px 18px;
   color: rgb(38 38 38 / 0.7);
   font-size: 20px;
   line-height: 32px;
@@ -542,8 +531,7 @@ blockquote {
   grid-template-columns: repeat(3, 320px);
   align-items: center;
   justify-content: center;
-  padding: 80px 20px;
-  background: #fff;
+  padding: 72px 20px 0;
   color: #999;
   font-size: 22px;
   line-height: 1;
@@ -561,7 +549,7 @@ blockquote {
 .missions {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 64px;
 }
 .card {
   display: flex;
@@ -575,38 +563,10 @@ blockquote {
   height: 800px;
   border-radius: 32px;
 }
-.sponsors {
-  padding: 80px;
-  text-align: center;
-}
-.sponsors ul {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 32px;
-  margin-top: 48px;
-}
-.sponsors .rounded {
-  border-radius: 8px;
-}
-.thanks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  padding: 32px;
-}
-.thanks .carousel {
-  aspect-ratio: 1;
-}
 .letter {
   flex-direction: row;
   align-items: center;
   gap: 32px;
-}
-.letter > img:not(.tape) {
-  flex: none;
-  width: 338px;
 }
 .letter blockquote {
   font-style: italic;
@@ -617,20 +577,19 @@ blockquote {
 .volunteer {
   grid-template-columns: 1fr 500px;
 }
-.volunteer iframe {
-  width: 100%;
+.volunteer .video {
   height: 307px;
   border-radius: 32px;
 }
-.safety > img,
-.laurie > img {
+.safety > img:not(.tape),
+.laurie > img:not(.tape) {
   justify-self: end;
   align-self: start;
   width: calc(100% - 64px);
   height: 442px;
   border-radius: 32px;
 }
-.safety > img {
+.safety > img:not(.tape) {
   height: 100%;
   min-height: 0;
   contain: size;
@@ -640,10 +599,10 @@ blockquote {
 .objectives {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 64px;
 }
 .quote-frame {
-  padding: 64px 0;
+  padding: 40px 0 16px;
 }
 .quote {
   flex-direction: row;
@@ -661,7 +620,7 @@ blockquote {
 }
 .videos {
   display: grid;
-  gap: 10px;
+  gap: 12px;
   color: var(--ink);
   text-align: center;
 }
@@ -672,13 +631,25 @@ blockquote {
 .videos > div:last-child {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 14px;
+  gap: 24px;
+}
+.videos > p + .video + p {
+  margin-top: 28px;
+}
+/* The heading belongs to the card under it, so it sits closer to that than to the vine. */
+.team-title {
+  padding: 72px var(--gutter);
+}
+.team-title + .pad {
+  padding-top: 0;
 }
 .board {
   display: flex;
   flex-direction: column;
-  gap: 60px;
+  gap: 32px;
+}
+.board .halves {
+  margin-bottom: 32px;
 }
 .board .halves > img {
   height: 360px;
@@ -686,7 +657,7 @@ blockquote {
 .bio {
   display: grid;
   grid-template-columns: 374px 1fr;
-  gap: 64px;
+  gap: 48px;
   align-items: center;
   padding: 32px;
   border-radius: 40px;
@@ -695,20 +666,17 @@ blockquote {
 .bio img {
   width: 100%;
   height: 275px;
-  border-radius: 32px;
+  border-radius: 12px;
 }
 
 /* Sustainability */
-.advisor {
-  padding: 32px;
-}
 .advisor .wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
   padding: 64px;
-  border-radius: 32px;
+  border-radius: 40px;
   text-align: center;
 }
 .advisor p,
@@ -717,8 +685,7 @@ blockquote {
   margin-inline: auto;
 }
 .advisor .btn {
-  width: 243px;
-  text-align: left;
+  margin-top: 8px;
 }
 .environment {
   grid-template-columns: 1fr 500px;
@@ -744,7 +711,7 @@ blockquote {
   flex: none;
   width: 374px;
   height: 275px;
-  border-radius: 16px;
+  border-radius: 12px;
 }
 .initiatives .collage {
   height: 498px;
@@ -794,7 +761,7 @@ blockquote {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 60px;
+  gap: var(--section);
 }
 .efforts > .video {
   aspect-ratio: 16 / 9;
@@ -964,25 +931,97 @@ blockquote {
 }
 .piggy {
   position: relative;
-  height: 315px;
-}
-.piggy img {
-  position: absolute;
-  max-width: none;
+  height: 480px;
 }
 .piggy .washi {
-  top: 33px;
+  position: absolute;
+  top: 130px;
   left: -12px;
   width: calc(100% + 168px);
+  max-width: none;
   transform: rotate(10deg);
 }
-.piggy .bank {
-  top: -16px;
-  left: calc(50% - 122px);
-  width: 243.7px;
-  height: 222px;
-  object-fit: contain;
+.pig {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 170px);
+  width: 340px;
+  aspect-ratio: 1387 / 1262;
   transform: rotate(3deg);
+  transform-origin: 50% 90%;
+}
+.pig > img,
+.inside {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.front {
+  clip-path: polygon(
+    19.0% 57.7%,
+    46.1% 10.3%,
+    72.8% 10.3%,
+    72.8% 15.8%,
+    67.1% 14.6%,
+    59.8% 14.1%,
+    53.4% 14.4%,
+    46.1% 15.7%,
+    46.1% 10.3%,
+    19.0% 57.7%,
+    19.8% 55.9%,
+    22.4% 54.5%,
+    26.0% 54.8%,
+    29.2% 56.1%,
+    31.0% 54.7%,
+    33.5% 55.9%,
+    37.5% 54.7%,
+    41.1% 52.1%,
+    45.1% 51.0%,
+    48.3% 51.3%,
+    52.6% 47.9%,
+    56.6% 45.8%,
+    58.2% 46.8%,
+    58.3% 48.7%,
+    60.7% 49.0%,
+    62.7% 48.7%,
+    64.5% 49.5%,
+    65.0% 50.7%,
+    65.0% 53.5%,
+    65.8% 53.1%,
+    65.8% 51.0%,
+    71.4% 52.1%,
+    81.8% 55.9%,
+    81.8% 59.0%,
+    82.6% 60.4%,
+    84.4% 59.0%,
+    86.9% 56.3%,
+    89.8% 54.7%,
+    91.6% 55.9%,
+    91.9% 57.8%,
+    93.2% 59.8%,
+    93.0% 68.9%,
+    88.0% 77.7%,
+    81.5% 81.6%,
+    45.4% 82.4%,
+    27.4% 77.7%,
+    20.9% 70.5%,
+    19.0% 57.7%
+  );
+}
+.slot {
+  position: absolute;
+  top: 11.8%;
+  left: 50.5%;
+  width: 18.6%;
+  height: 1.5%;
+  border-radius: 50%;
+  background: rgb(40 66 84 / 0.75);
+}
+.inside img {
+  position: absolute;
+  width: 17.6%;
+  margin: -8.8% 0 0 -8.8%;
 }
 
 /* Gallery */
@@ -1001,29 +1040,30 @@ blockquote {
 /* Contact */
 .contact {
   width: 100%;
-  max-width: 1000px;
-  min-height: 812px;
+  max-width: 480px;
+  min-height: calc(100svh - 88px);
   margin-inline: auto;
-  padding: 64px 0 0 107px;
+  padding: 72px 0 var(--section);
 }
 .contact form {
   display: grid;
-  gap: 20px;
-  max-width: 480px;
+  gap: 24px;
   color: #888;
-  font: 500 12px/1.2 Inter, sans-serif;
+  font: 500 14px/1.2 Rubik, sans-serif;
 }
 .contact h1 {
+  margin-bottom: 8px;
   text-align: center;
 }
-.contact label {
+.field {
   display: grid;
-  gap: 10px;
+  align-content: start;
+  gap: 8px;
 }
 .pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 16px;
 }
 .contact :where(input:not([type='checkbox']), select, textarea) {
   width: 100%;
@@ -1033,7 +1073,7 @@ blockquote {
   border-radius: 10px;
   background: rgb(187 187 187 / 0.15);
   color: #999;
-  font: 400 14px/1.2 Inter, sans-serif;
+  font: 400 16px/1.2 Rubik, sans-serif;
   appearance: none;
 }
 .contact textarea {
@@ -1072,7 +1112,7 @@ blockquote {
   border-radius: 10px;
   background: var(--pink);
   color: #fff;
-  font: 600 14px/1.2 Inter, sans-serif;
+  font: 500 16px/1.2 Rubik, sans-serif;
 }
 .contact button:disabled {
   cursor: default;
@@ -1092,7 +1132,7 @@ blockquote {
   gap: 24px;
   text-align: center;
 }
-.support > div {
+.support > .closing {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1104,13 +1144,14 @@ blockquote {
 .support.home p {
   max-width: 634px;
 }
-.support > img {
+.support > .hummingbird {
   width: 209.9px;
 }
 .footer {
   display: flex;
   justify-content: space-between;
-  padding: 32px 80px;
+  align-items: center;
+  padding: 32px;
   background: var(--pink);
   color: var(--page);
   font-size: 20px;
@@ -1123,13 +1164,13 @@ blockquote {
 .footer nav {
   display: flex;
   gap: 32px;
+  margin-block: -6px;
 }
-.footer.underline a,
-.footer a:hover {
+.footer nav a {
+  padding-block: 6px;
+}
+.footer.underline a {
   text-decoration: underline;
-}
-.footer a:hover {
-  color: rgb(249 237 229 / 0.7);
 }
 
 /* Collapsed menu */
@@ -1152,7 +1193,11 @@ blockquote {
     padding: 10px;
   }
   .nav-logo {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
     padding: 0;
+    margin-right: -6px;
   }
   .nav-logo span {
     display: none;
@@ -1208,6 +1253,7 @@ blockquote {
 /* Tablet */
 @media (max-width: 1199.98px) {
   :root {
+    --section: 80px;
     --inset: 32px;
   }
   .hero {
@@ -1230,9 +1276,6 @@ blockquote {
   }
   .hero-home .hero-text {
     padding: 32px 56px;
-  }
-  .hero-mission {
-    height: 540px;
   }
   .hero-mission .hero-art > * {
     height: 280px;
@@ -1289,8 +1332,15 @@ blockquote {
     width: 382px;
     transform: none;
   }
-  .drop {
-    padding-bottom: 32px;
+  .planted {
+    align-items: stretch;
+  }
+  .planted > .taped {
+    align-self: center;
+  }
+  .split-taped.planted > .flowers {
+    align-self: end;
+    margin-bottom: calc(-6px - var(--section));
   }
   .drop .split-taped {
     align-items: end;
@@ -1305,11 +1355,15 @@ blockquote {
     width: 100%;
   }
 
+  .values ul {
+    column-gap: 12px;
+    font-size: 18px;
+  }
+  .hero .hero-text .vine {
+    margin-top: 20px;
+  }
   .stats {
     grid-template-columns: repeat(3, minmax(0, 320px));
-  }
-  .about {
-    padding: 24px;
   }
   .home-education {
     grid-template-columns: 1fr 1fr;
@@ -1326,9 +1380,6 @@ blockquote {
   .mission-photos {
     height: 598px;
   }
-  .letter > img:not(.tape) {
-    width: 30%;
-  }
   .volunteer,
   .environment {
     grid-template-columns: 1fr 1fr;
@@ -1339,22 +1390,12 @@ blockquote {
   .environment {
     grid-template-columns: 1fr 50%;
   }
-  .safety {
-    align-items: start;
-  }
-  .safety > img {
-    height: 466px;
-    contain: none;
-  }
 
-  .objectives {
-    padding-bottom: 52px;
-  }
   .objectives .tiles li {
-    min-height: 269px;
+    min-height: 184px;
   }
   .quote-frame {
-    padding: 64px;
+    padding: 40px 32px 16px;
   }
   .quote {
     flex-direction: column;
@@ -1368,12 +1409,11 @@ blockquote {
   .videos > div:last-child {
     grid-template-columns: 495px;
     justify-content: center;
-    margin-top: 0;
   }
   .laurie {
     grid-template-columns: 60% 40%;
   }
-  .laurie > img {
+  .laurie > img:not(.tape) {
     width: calc(100% - 32px);
     height: 243px;
   }
@@ -1410,29 +1450,29 @@ blockquote {
   .gratitude .stack {
     padding-left: 32px;
   }
-  .piggy .washi {
-    top: 125px;
-    left: -15px;
-    width: calc(100% + 199px);
+  .piggy {
+    height: 420px;
   }
-  .piggy .bank {
-    top: 22px;
-    left: calc(50% - 142px);
+  .piggy .washi {
+    top: 110px;
+    left: -15px;
+    width: 640px;
+  }
+  .pig {
+    left: calc(50% - 150px);
+    width: 300px;
   }
 
   .gallery {
     padding: 32px;
   }
   .contact {
-    display: grid;
-    align-items: center;
-    min-height: 1080px;
-    padding-top: 0;
+    min-height: calc(100svh - 64px);
   }
-  .support > img {
+  .support > .hummingbird {
     width: 139.5px;
   }
-  .support.home > img {
+  .support.home > .hummingbird {
     width: 160px;
   }
   .support.home p {
@@ -1443,7 +1483,15 @@ blockquote {
 /* Phone */
 @media (max-width: 809.98px) {
   :root {
-    --pad: 24px;
+    --section: 64px;
+    --gutter: 24px;
+  }
+  h1,
+  .h1 {
+    font-size: 36px;
+  }
+  h2 {
+    font-size: 28px;
   }
   .hero-art,
   .hero-home .hero-art,
@@ -1527,21 +1575,30 @@ blockquote {
     height: 342px;
   }
 
+  .values.pad {
+    padding-top: 40px;
+  }
   .stats {
-    padding: 40px 20px;
+    grid-template-columns: 260px;
+    gap: 8px;
+    padding: 48px 24px 0;
     font-size: 16px;
   }
   .stats .amount {
-    font-size: 21px;
+    font-size: 40px;
   }
   .about {
     padding-bottom: 0;
   }
   .about .split-taped {
-    gap: 0;
+    gap: 24px;
   }
-  .about .flowers {
+  .split-taped.planted > .flowers {
     align-self: center;
+    margin-bottom: -6px;
+  }
+  .planted > .taped {
+    align-self: stretch;
   }
   .home-education .collage {
     height: 270px;
@@ -1553,54 +1610,46 @@ blockquote {
   .mission-photos {
     height: 367px;
   }
-  .sponsors {
-    padding: 64px 24px 24px;
-  }
-  .thanks {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 24px;
-  }
   .letter {
     flex-direction: column;
   }
-  .letter > img:not(.tape) {
-    width: 55%;
-  }
-  .volunteer iframe {
+  .volunteer .video {
     height: 226px;
   }
-  .safety > img,
-  .laurie > img {
+  .safety > img:not(.tape),
+  .laurie > img:not(.tape) {
     width: 100%;
     height: 353px;
+    contain: none;
   }
-  .laurie > img {
+  .laurie > img:not(.tape) {
     height: 243px;
   }
 
   .tiles {
     grid-template-columns: 1fr;
   }
+  .missions,
   .objectives {
-    padding-bottom: 24px;
+    gap: 48px;
+  }
+  .team-title {
+    padding-block: 56px 64px;
   }
   .objectives .tiles li {
     min-height: 0;
   }
-  .articles li,
   .reflections li {
     padding: 24px;
   }
   .quote-frame {
-    padding: 24px;
+    padding: 32px 0 0;
   }
   .quote > img:not(.tape) {
     object-position: 48.9% 24.1%;
   }
   .videos > div:last-child {
     grid-template-columns: 1fr;
-    margin-top: 14px;
   }
   .board {
     gap: 24px;
@@ -1610,11 +1659,8 @@ blockquote {
     aspect-ratio: 1;
   }
 
-  .advisor {
-    padding: 24px;
-  }
   .advisor .wrap {
-    padding: 24px;
+    padding: 40px 24px;
   }
   .impact article {
     flex-direction: column;
@@ -1627,9 +1673,6 @@ blockquote {
     width: 100%;
     height: auto;
     aspect-ratio: 374 / 275;
-  }
-  .drop {
-    padding-bottom: 24px;
   }
   .drop .split-taped {
     align-items: stretch;
@@ -1648,9 +1691,6 @@ blockquote {
     padding: 24px;
   }
 
-  .efforts {
-    gap: 64px;
-  }
   .tooth {
     width: 100%;
   }
@@ -1677,16 +1717,17 @@ blockquote {
   .gratitude .stack {
     padding: 0;
   }
-  .piggy .washi {
-    top: 92px;
-    left: -18px;
-    width: 554px;
+  .piggy {
+    height: 370px;
   }
-  .piggy .bank {
-    top: 8px;
-    left: calc(50% - 84px);
-    width: 168px;
-    height: 153px;
+  .piggy .washi {
+    top: 108px;
+    left: -18px;
+    width: 600px;
+  }
+  .pig {
+    left: calc(50% - 130px);
+    width: 260px;
   }
 
   .gallery {
@@ -1696,13 +1737,13 @@ blockquote {
   .contact {
     display: block;
     min-height: calc(100svh - 64px);
-    padding: 64px 24px;
+    padding: 48px 24px var(--section);
   }
 
-  .support > img {
+  .support > .hummingbird {
     width: 54.7px;
   }
-  .support.mission > img {
+  .support.mission > .hummingbird {
     width: 113px;
   }
   .footer {

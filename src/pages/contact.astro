@@ -13,13 +13,21 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
       <input type="hidden" name="subject" value="New message from chthc.org" />
       <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <div class="pair">
-        <label>Name<input type="text" name="name" placeholder="First Last" autocomplete="name" required /></label>
-        <label>Email<input type="email" name="email" placeholder="your@email.com" autocomplete="email" required /></label>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" type="text" name="name" placeholder="First Last" autocomplete="name" aria-describedby="name-error" required />
+          <p class="error" id="name-error" data-missing="Please add your name." hidden></p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" name="email" placeholder="your@email.com" autocomplete="email" aria-describedby="email-error" required />
+          <p class="error" id="email-error" data-missing="Please add your email, so we can write back." data-wrong="That doesn’t look like a full email address." hidden></p>
+        </div>
       </div>
-      <label>
-        Inquiry type
+      <div class="field">
+        <label for="inquiry">Inquiry type</label>
         <span class="select">
-          <select name="inquiry" required>
+          <select id="inquiry" name="inquiry" aria-describedby="inquiry-error" required>
             <option value="" disabled selected>Select</option>
             <option>General inquiry</option>
             <option>Presentation</option>
@@ -27,8 +35,13 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
             <option>Donor</option>
           </select>
         </span>
-      </label>
-      <label>Message<textarea name="message" placeholder="Add message" required></textarea></label>
+        <p class="error" id="inquiry-error" data-missing="Please pick the closest one." hidden></p>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Add message" aria-describedby="message-error" required></textarea>
+        <p class="error" id="message-error" data-missing="Please write a short message." hidden></p>
+      </div>
       <button type="submit">Submit</button>
       <p role="status"></p>
     </form>
@@ -39,16 +52,53 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
   const form = document.querySelector<HTMLFormElement>('.contact form')!;
   const button = form.querySelector<HTMLButtonElement>('button')!;
   const status = form.querySelector<HTMLElement>('[role=status]')!;
+  const fields = [...form.querySelectorAll<HTMLInputElement>('.field :is(input, select, textarea)')];
+
+  // Our own messages sit beside each field. Without this script, the browser's built-in ones still work.
+  form.noValidate = true;
+  const check = (field: HTMLInputElement) => {
+    const error = document.getElementById(`${field.id}-error`)!;
+    const empty = !field.value.trim();
+    const wrong = !empty && !field.validity.valid;
+    error.textContent = empty ? error.dataset.missing! : wrong ? error.dataset.wrong! : '';
+    error.hidden = !error.textContent;
+    field.setAttribute('aria-invalid', String(empty || wrong));
+    return !empty && !wrong;
+  };
+  fields.forEach((field) => {
+    // Nobody is told off for tabbing past an empty field, only for leaving a mistake in one.
+    field.addEventListener('blur', () => field.value.trim() && check(field));
+    // Once a message shows, it goes away as soon as the field is right.
+    field.addEventListener('input', () => field.getAttribute('aria-invalid') === 'true' && check(field));
+  });
+
+  // A link such as /contact?inquiry=presentation arrives with that type picked.
+  const wanted = new URLSearchParams(location.search).get('inquiry')?.toLowerCase();
+  const option = [...form.querySelectorAll('option')].find((item) => item.value && item.value.toLowerCase() === wanted);
+  if (option) option.selected = true;
+
+  form.querySelector('textarea')!.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (button.disabled) return;
+    status.textContent = '';
+    const wrong = fields.filter((field) => !check(field));
+    if (wrong.length) {
+      wrong[0].focus();
+      return;
+    }
     if (!('ready' in form.dataset)) {
       status.textContent = 'This is a preview, so the form isn’t connected yet. Nothing was sent.';
       return;
     }
     button.disabled = true;
     button.textContent = 'Sending…';
-    status.textContent = '';
     try {
       const response = await fetch(form.action, {
         method: 'POST',
@@ -57,11 +107,11 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
       });
       if (!response.ok) throw new Error(String(response.status));
       form.reset();
-      button.textContent = 'Thank you';
+      status.textContent = 'Thank you! Your message is on its way to us.';
     } catch {
-      button.disabled = false;
-      button.textContent = 'Submit';
-      status.textContent = 'Your message didn’t send. Please try again in a moment.';
+      status.textContent = 'Your message didn’t send, but it’s still here. Please try again in a moment.';
     }
+    button.disabled = false;
+    button.textContent = 'Submit';
   });
 </script>

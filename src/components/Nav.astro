@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import logo from '../assets/img/logo.png';
+import vine from '../assets/img/vine.png';
 import pink from '../assets/img/heart-pink.png';
 import green from '../assets/img/heart-green.png';
 import red from '../assets/img/heart-red.png';
@@ -9,6 +11,7 @@ import orange from '../assets/img/heart-orange.png';
 import { url } from '../site';
 
 const { path } = Astro.props;
+const sprig = await getImage({ src: vine, width: 640 });
 const links = [
   { href: '/mission', label: 'Mission', heart: pink },
   { href: '/sustainability', label: 'Sustainability', heart: green },
@@ -29,7 +32,7 @@ const links = [
       <span>CanHelp Through Healthcare</span>
     </a>
   </div>
-  <nav class="nav-links" id="nav-links" aria-label="Main">
+  <nav class="nav-links" id="nav-links" aria-label="Main" style={`--sprig:url(${sprig.src})`}>
     {
       links.map(({ href, label, heart, donate }) => (
         <a href={url(href)} class:list={{ donate }} aria-current={href === path ? 'page' : undefined}>

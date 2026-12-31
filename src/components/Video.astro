@@ -22,6 +22,17 @@ const { id, title, cover = 'maxresdefault', class: className } = Astro.props;
 </div>
 
 <script>
+  // YouTube doesn't make every size for every video. When one is missing, it sends a tiny grey stand-in.
+  document.querySelectorAll<HTMLImageElement>('[data-video] > img').forEach((cover) => {
+    const check = () => {
+      const plain = `https://i.ytimg.com/vi/${cover.parentElement!.dataset.video}/hqdefault.jpg`;
+      if (cover.naturalWidth <= 120 && cover.src !== plain) cover.src = plain;
+    };
+    cover.addEventListener('load', check);
+    cover.addEventListener('error', check);
+    if (cover.complete) check();
+  });
+
   // The YouTube player only loads once someone presses play.
   document.querySelectorAll<HTMLElement>('[data-video]').forEach((video) => {
     video.addEventListener('click', () => {

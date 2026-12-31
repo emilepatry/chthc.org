@@ -6,12 +6,14 @@ interface Props {
   alt: string;
   /** Widest the photo is shown on a desktop screen, in pixels. */
   width: number;
+  /** How wide it is on tablets and phones, when that isn't the full screen. */
+  small?: string;
   class?: string;
   eager?: boolean;
 }
-const { src, alt, width, class: className, eager } = Astro.props;
+const { src, alt, width, small = 'calc(100vw - 48px)', class: className, eager } = Astro.props;
 // Sharp copies at normal and high-density screens, never larger than the original.
-const widths = [...new Set([width, 800, width * 2, 1600].map((w) => Math.min(w, src.width)))].sort((a, b) => a - b);
+const widths = [...new Set([width, 480, 800, 1200, width * 2, 1600].map((w) => Math.min(w, src.width)))].sort((a, b) => a - b);
 ---
 
 <Image
@@ -19,6 +21,6 @@ const widths = [...new Set([width, 800, width * 2, 1600].map((w) => Math.min(w, 
   {alt}
   class={className}
   {widths}
-  sizes={`(min-width: 1200px) ${width}px, 100vw`}
+  sizes={`(min-width: 1200px) ${width}px, ${small}`}
   loading={eager ? 'eager' : 'lazy'}
 />
