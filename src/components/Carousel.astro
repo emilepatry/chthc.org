@@ -12,6 +12,8 @@ interface Props {
   class?: string;
 }
 const { images, label, width, vertical = false, every, class: className } = Astro.props;
+// Past a dozen photos the dots no longer fit on a phone, so a count takes their place.
+const counted = images.length > 12;
 ---
 
 <section
@@ -52,9 +54,15 @@ const { images, label, width, vertical = false, every, class: className } = Astr
       </button>
     ))
   }
-  <div class="dots">
-    {images.map((_, i) => <button type="button" aria-label={`Go to photo ${i + 1}`} aria-current={i === 0} />)}
-  </div>
+  {
+    counted ? (
+      <p class="count"><span data-count>1</span> of {images.length}</p>
+    ) : (
+      <div class="dots">
+        {images.map((_, i) => <button type="button" aria-label={`Go to photo ${i + 1}`} aria-current={i === 0} />)}
+      </div>
+    )
+  }
 </section>
 
 <script>
@@ -64,6 +72,7 @@ const { images, label, width, vertical = false, every, class: className } = Astr
     const track = root.querySelector('ul')!;
     const slides = [...track.children] as HTMLElement[];
     const dots = [...root.querySelectorAll<HTMLButtonElement>('.dots button')];
+    const counter = root.querySelector('[data-count]');
     const vertical = root.classList.contains('vertical');
     const count = slides.length;
     const gap = 10;
@@ -87,6 +96,7 @@ const { images, label, width, vertical = false, every, class: className } = Astr
     const mark = () => {
       const current = (index + count) % count;
       dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
+      if (counter) counter.textContent = String(current + 1);
       slides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== current)));
       // Load the neighbours early so the next slide is ready.
       for (const step of [-1, 0, 1]) {

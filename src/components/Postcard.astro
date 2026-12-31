@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Photo from './Photo.astro';
+import postmark from '../assets/img/postmark.png';
+import red from '../assets/img/value-heart-red.png';
+import green from '../assets/img/value-heart-green.png';
+import orange from '../assets/img/value-heart-orange.png';
+import pink from '../assets/img/value-heart-pink.png';
+import purple from '../assets/img/value-heart-purple.png';
+
+interface Props {
+  item: CollectionEntry<'news'>;
+}
+const { item } = Astro.props;
+const { title, date, photo, photoDescription, link } = item.data;
+const { Content } = await render(item);
+// The number in the file name picks the stamp, so an item keeps its colour as others are added.
+const hearts = [pink, red, purple, orange, green];
+const heart = hearts[(Number.parseInt(item.id) || 0) % hearts.length];
+---
+
+<article class:list={['card postcard', { 'with-photo': photo }]}>
+  {photo && <div class="print"><Photo src={photo} alt={photoDescription ?? ''} width={260} /></div>}
+  <div class="stack">
+    <h3>{title}</h3>
+    {date && <p class="small">{date}</p>}
+    <div class="prose"><Content /></div>
+    {link && <a class="pill" href={link} target="_blank" aria-label={`Read the article: ${title}`}>Read the article</a>}
+  </div>
+  <div class="postage" aria-hidden="true">
+    <div class="stamp"><Image src={heart} alt="" width={56} densities={[1, 2]} /></div>
+    <Image class="postmark" src={postmark} alt="" width={124} densities={[1, 2]} />
+  </div>
+</article>

@@ -1,0 +1,19 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+// One file per update. See "Add a news item" in the README.
+const news = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/news' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      date: z.string().optional(),
+      photo: image().optional(),
+      photoDescription: z.string().optional(),
+      /** Address of an article. Items with a link show under "In the news". */
+      link: z.url().optional(),
+    }),
+});
+
+export const collections = { news };

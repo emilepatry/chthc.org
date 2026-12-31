@@ -31,7 +31,7 @@ const reflections = [
     <Image src={banner} alt="Dr. Laurie Houston" widths={[800, 1440, 2160, 2880].filter((w) => w <= banner.width)} sizes="100vw" loading="eager" />
   </div>
 
-  <section class="peach letter-page">
+  <section class="peach letter-page" data-desk>
     <div class="keepsakes left">
       <Image src={plant} alt="" width={187} densities={[1, 2]} />
       <Image src={note} alt="A handwritten note" width={132} densities={[1, 2]} />
@@ -86,3 +86,37 @@ const reflections = [
 
   <Video class="full" id="QJqask2F9Tg" title="CanHelp Through Healthcare" />
 </Base>
+
+<script>
+  // The keepsakes around Laurie's letter can be picked up and moved. A double click puts one back.
+  document.querySelectorAll<HTMLImageElement>('[data-desk] .keepsakes img').forEach((item) => {
+    item.draggable = false;
+    let x = 0;
+    let y = 0;
+    let from: { x: number; y: number } | null = null;
+    const place = () => (item.style.translate = `${x}px ${y}px`);
+
+    item.addEventListener('pointerdown', (event) => {
+      if (event.button) return;
+      from = { x: event.clientX - x, y: event.clientY - y };
+      item.setPointerCapture(event.pointerId);
+      item.classList.add('held');
+    });
+    item.addEventListener('pointermove', (event) => {
+      if (!from) return;
+      x = event.clientX - from.x;
+      y = event.clientY - from.y;
+      place();
+    });
+    const drop = () => {
+      from = null;
+      item.classList.remove('held');
+    };
+    item.addEventListener('pointerup', drop);
+    item.addEventListener('pointercancel', drop);
+    item.addEventListener('dblclick', () => {
+      x = y = 0;
+      item.style.translate = '';
+    });
+  });
+</script>

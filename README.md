@@ -10,9 +10,11 @@ Every push to `main` republishes the site.
 
 | To change | Edit |
 | --- | --- |
+| News and recent missions | Add a file in `src/news` (see below) |
 | Words on a page | `src/pages/<page>.astro` |
 | Menu, footer, "Everything counts" block | `src/components/Nav.astro`, `Footer.astro`, `SupportCta.astro` |
 | Colours, spacing, fonts | `src/styles/global.css` |
+| Hearts, stamps, photo prints, hummingbird | `src/styles/scrapbook.css` |
 | Gallery photos | Add or remove files in `src/assets/gallery` |
 | Home page mission photos | Add or remove files in `src/assets/mission-photos` |
 | PDFs (testimonials and reflections) | `public/files` |
@@ -20,6 +22,29 @@ Every push to `main` republishes the site.
 Photos appear in filename order. Large originals are fine: the build makes smaller versions for the web.
 
 Small text edits can be made on github.com: open the file, press the pencil, and commit.
+
+## Add a news item
+
+Each item on the home page is one file in `src/news`. The highest number shows first.
+
+1. On github.com, open `src/news`, press "Add file" > "Create new file", and name it with the next number, such as `005-peru.md`.
+2. Paste this and change the words. Only `title` is required, so delete any line you don't need.
+
+```md
+---
+title: Peru 🇵🇪
+date: March 2027
+photo: ./photos/peru.jpg
+photoDescription: Volunteers outside the clinic
+link: https://example.com/article
+---
+
+A few sentences about the trip.
+```
+
+3. For a photo, first upload it to `src/news/photos`. A file for a photo that isn't there stops the site from publishing, and the old version stays up.
+
+An item with a `link` shows under "In the news" with a "Read the article" button. The rest show under "Recent missions". The stamp is added for you.
 
 ## Run it on your computer
 

@@ -1,0 +1,519 @@
+/*
+  The finishing layer: how the site's own keepsakes (hearts, vine, tape, envelope, hummingbird)
+  look and respond. Nothing moves unless someone causes it, apart from the vine growing in once
+  per visit. Layout lives in global.css.
+*/
+:root {
+  --settle: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --glide: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --paper: 0 0 0 1px rgb(60 30 20 / 0.05), 0 1px 2px rgb(60 30 20 / 0.08), 0 6px 14px -6px rgb(60 30 20 / 0.16);
+  --paper-lifted: 0 0 0 1px rgb(60 30 20 / 0.05), 0 4px 8px rgb(60 30 20 / 0.08), 0 18px 32px -12px rgb(60 30 20 / 0.28);
+}
+
+/* Type */
+body {
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+}
+h1,
+.h1,
+h2 {
+  line-height: 1.18;
+  text-wrap: balance;
+}
+h3,
+.card p,
+.taped p,
+.hero-text p,
+.support p,
+.tiles li {
+  text-wrap: pretty;
+}
+.nowrap {
+  white-space: nowrap;
+}
+::selection {
+  background: #f8cfe3;
+  color: var(--heading);
+}
+:focus-visible {
+  outline-color: var(--heading);
+}
+.faint {
+  color: #6a6a6a;
+}
+.stats {
+  color: #6a6a6a;
+  line-height: 1.3;
+}
+.contact form,
+.contact ::placeholder {
+  color: #6a6a6a;
+}
+.contact :where(input:not([type='checkbox']), select, textarea) {
+  height: 44px;
+  border-color: rgb(60 30 20 / 0.18);
+  color: var(--ink);
+  font-size: 16px;
+}
+.contact form {
+  font-size: 14px;
+}
+.contact button {
+  height: 44px;
+  font-size: 16px;
+}
+.contact :is(input, select, textarea):focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px var(--pink-soft);
+}
+
+/* A thin edge keeps pale photos from melting into the page */
+:is(.collage, .split, .bio, .impact, .hero-art, .safety, .laurie) img:not(.tape, .flowers),
+.carousel li img {
+  outline: 1px solid rgb(0 0 0 / 0.08);
+  outline-offset: -1px;
+}
+.hero-art .mint img {
+  outline: 0;
+}
+
+/* Buttons */
+.btn,
+.pill,
+.contact button {
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out,
+    scale 150ms ease-out;
+}
+:is(.btn, .pill, .arrow, .contact button):active {
+  scale: 0.96;
+}
+.pill {
+  padding: 8px 20px;
+}
+.arrow {
+  transition:
+    background-color 150ms ease-out,
+    scale 150ms ease-out;
+}
+
+/* Menu */
+.nav-links a {
+  position: relative;
+}
+.nav-links a[aria-current]:not(.donate)::after {
+  content: '';
+  position: absolute;
+  left: 20px;
+  right: 16px;
+  bottom: -3px;
+  height: 14px;
+  background: var(--sprig) 0 50% / 360px auto repeat-x;
+  pointer-events: none;
+}
+.nav-links img,
+.values img,
+.stamp img {
+  transition: scale 350ms var(--settle);
+}
+
+/* Vine */
+.growing .hero .vine img {
+  animation: grow 1.6s var(--out) 150ms backwards;
+}
+@keyframes grow {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  to {
+    clip-path: inset(-10% 0 -10% 0);
+  }
+}
+
+/* Values */
+.values li:nth-child(4n + 2) img {
+  rotate: -9deg;
+}
+.values li:nth-child(4n) img {
+  rotate: 7deg;
+}
+.loose-heart {
+  position: fixed;
+  z-index: 10;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Tape sits on the paper, so it casts a little shadow */
+.tape {
+  filter: drop-shadow(0 1px 1px rgb(60 30 20 / 0.22));
+  pointer-events: none;
+}
+.flowers {
+  transform-origin: 50% 100%;
+  transition: rotate 900ms var(--settle);
+}
+
+/* Postcards */
+.postcard {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 64px;
+  align-items: start;
+}
+.postcard.with-photo {
+  grid-template-columns: auto 1fr auto;
+  column-gap: 40px;
+}
+.postcard .pill {
+  align-self: flex-start;
+}
+.postcard .print {
+  width: 220px;
+  rotate: -2deg;
+}
+.postage {
+  position: relative;
+  width: 84px;
+  margin: -8px -16px 0 0;
+  rotate: 3deg;
+  filter: drop-shadow(0 1px 1.5px rgb(60 30 20 / 0.25));
+  pointer-events: none;
+}
+.postcard:nth-of-type(even) .postage {
+  rotate: -2deg;
+}
+/* A paper stamp: a solid middle with a row of dots around it makes the scalloped edge */
+.stamp {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 98px;
+  background: #fff;
+  mask:
+    linear-gradient(#000, #000) center / calc(100% - 7px) calc(100% - 7px) no-repeat,
+    radial-gradient(circle, #000 2.6px, transparent 3px) 0 0 / 7px 7px;
+}
+.stamp::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: 66px;
+  height: 80px;
+  background: var(--mint);
+}
+.stamp img {
+  grid-area: 1 / 1;
+  width: 48px;
+}
+.postmark {
+  position: absolute;
+  top: 62px;
+  left: -34px;
+  max-width: none;
+  opacity: 0.55;
+  rotate: -8deg;
+}
+
+/* Photo prints */
+.print {
+  display: block;
+  padding: 8px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: var(--paper);
+}
+.print img {
+  width: 100%;
+  border-radius: 2px;
+}
+
+/* Carousel count */
+.count {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  padding: 4px 14px;
+  border-radius: 50px;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  translate: -50%;
+  pointer-events: none;
+}
+
+/* Envelope: the same drawing twice, the upper copy cut down to the letter inside */
+.letter .envelope {
+  position: relative;
+  flex: none;
+  width: 338px;
+}
+.envelope img {
+  width: 100%;
+}
+.envelope .note {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(16.1% 9.6%, 91.2% 9.6%, 91.2% 38.5%, 55.5% 60.5%, 45.5% 60.5%, 16.1% 42.5%);
+  transition: translate 450ms var(--out);
+}
+
+/* Closing hummingbird */
+.support {
+  position: relative;
+}
+.hummingbird {
+  z-index: 1;
+  pointer-events: none;
+  transition:
+    translate 750ms var(--glide),
+    scale 750ms var(--glide);
+}
+.sipping {
+  animation: hover 700ms ease-in-out 750ms infinite alternate;
+}
+@keyframes hover {
+  to {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+/* Laurie's desk */
+.keepsakes img {
+  position: relative;
+  z-index: 1;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: scale 200ms var(--out);
+}
+.keepsakes .held {
+  z-index: 2;
+  cursor: grabbing;
+  scale: 1.06;
+}
+.letter-page article {
+  box-shadow: var(--paper);
+}
+.pin {
+  filter: drop-shadow(-2px 4px 3px rgb(60 30 20 / 0.25));
+}
+
+/* Piggy bank */
+.piggy {
+  isolation: isolate;
+}
+.piggy .bank {
+  transform-origin: 50% 90%;
+  transition: rotate 500ms var(--settle);
+}
+.piggy .bank:active {
+  rotate: 4deg;
+}
+
+/* Gallery */
+.gallery {
+  gap: 28px 24px;
+  margin: 32px auto 80px;
+}
+.gallery .print {
+  width: 100%;
+  padding: 10px 10px 32px;
+  rotate: var(--tilt, 0deg);
+  transition:
+    rotate 300ms var(--out),
+    scale 300ms var(--out),
+    box-shadow 200ms ease-out;
+}
+.gallery .print img {
+  aspect-ratio: 1;
+}
+/* Uneven steps, so the scatter never lines up with the four columns */
+.gallery li:nth-child(5n + 1) {
+  --tilt: -1.6deg;
+}
+.gallery li:nth-child(5n + 2) {
+  --tilt: 0.9deg;
+}
+.gallery li:nth-child(5n + 4) {
+  --tilt: 1.8deg;
+}
+.gallery li:nth-child(7n + 3) {
+  --tilt: -0.8deg;
+}
+.viewer {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  padding: 24px;
+  border: 0;
+  background: none;
+}
+.viewer[open] {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 20px;
+  place-items: center;
+}
+.viewer::backdrop {
+  background: var(--peach);
+}
+.viewer .print {
+  align-self: center;
+  padding: 12px;
+  box-shadow: var(--paper-lifted);
+}
+.viewer .print img {
+  width: min(100vw - 72px, 1000px, (100dvh - 168px) * var(--ratio, 1));
+  height: auto;
+  background-size: cover;
+}
+button {
+  font-family: inherit;
+}
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.viewer-bar p {
+  min-width: 90px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.viewer-close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: var(--paper);
+}
+
+/* Only where there is a real pointer to hover with */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background: var(--pink-dark);
+  }
+  .btn.soft:hover {
+    background: #f9d3e6;
+  }
+  .btn.green:hover {
+    background: #356c5e;
+  }
+  .pill:hover {
+    color: var(--on-pink);
+  }
+  .arrow:hover {
+    background: rgb(0 0 0 / 0.45);
+  }
+  .nav-links a:hover img,
+  .values li:hover img,
+  .values li:hover + li img,
+  .postcard:hover .stamp img {
+    scale: 1.18;
+  }
+  .flowers:hover {
+    rotate: 3deg;
+  }
+  .letter:hover .note {
+    translate: 0 -5%;
+  }
+  .keepsakes img:not(.held):hover {
+    scale: 1.03;
+  }
+  .gallery .print:hover {
+    rotate: 0deg;
+    scale: 1.03;
+    box-shadow: var(--paper-lifted);
+  }
+}
+
+@media (max-width: 1249.98px) {
+  .nav-links a[aria-current]:not(.donate)::after {
+    left: 50%;
+    right: auto;
+    width: 130px;
+    bottom: 0;
+    translate: -50%;
+  }
+}
+@media (max-width: 1199.98px) {
+  .letter .envelope {
+    width: 30%;
+  }
+}
+@media (max-width: 809.98px) {
+  .letter .envelope {
+    width: 55%;
+  }
+  .postcard,
+  .postcard.with-photo {
+    display: flex;
+    gap: 24px;
+  }
+  .postcard .print {
+    width: calc(100% - 88px);
+  }
+  .postage {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 56px;
+    margin: 0;
+  }
+  .postcard h3 {
+    min-height: 48px;
+    padding-right: 72px;
+  }
+  .postcard.with-photo h3 {
+    min-height: 0;
+    padding-right: 0;
+  }
+  .stamp {
+    width: 56px;
+    height: 70px;
+  }
+  .stamp::before {
+    width: 42px;
+    height: 56px;
+  }
+  .stamp img {
+    width: 32px;
+  }
+  .postmark {
+    display: none;
+  }
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 16px;
+    margin-block: 0 48px;
+  }
+  .gallery .print {
+    padding: 7px 7px 22px;
+  }
+  .viewer {
+    padding: 16px;
+  }
+  .viewer-bar {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .growing .hero .vine img,
+  .sipping {
+    animation: none;
+  }
+}

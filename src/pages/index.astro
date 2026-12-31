@@ -6,7 +6,9 @@ import Video from '../components/Video.astro';
 import Photo from '../components/Photo.astro';
 import Collage from '../components/Collage.astro';
 import Carousel from '../components/Carousel.astro';
+import Postcard from '../components/Postcard.astro';
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import { url } from '../site';
 import { photos } from '../photos';
 import red from '../assets/img/value-heart-red.png';
@@ -44,24 +46,10 @@ const values = [
   ['Gratitude'],
 ] as const;
 
-const recentMissions = [
-  {
-    place: 'Mexico 🇲🇽',
-    text: 'Organized by the local Rotary Club and known as the <em>Make a Smile Happy / Mi Alegre Sonrisa Huatulqueña</em> campaign, this project focused on providing dental care to the local community in Huatulco. The team worked to deliver essential dental treatments and improve oral health outcomes for underserved populations in the region.',
-  },
-  {
-    place: 'Dominican Republic 🇩🇴',
-    text: 'This 2026 dental mission trip involved a team dedicated to providing comprehensive dental services to residents in Pancho Mateo. During the week-long trip, the team addressed immediate dental needs and provided preventative care to help support the long-term oral health of the community.',
-  },
-  {
-    place: 'Kenya 🇰🇪',
-    text: 'Dr. Houston and team collaborated with Josephine Suleiman, the Founder and CEO of Olivelink Healthcare. Olivelink is an organization in Kenya that provides primary healthcare to low-income families within Kenya’s most vulnerable communities.',
-  },
-  {
-    place: 'Dominican Republic 🇩🇴',
-    text: 'From Jan 22nd to Jan 29th/2025, a small CanHelp team returned to the partnered the Dominican Republic. It was a productive and impactful few days. Thank you to everyone who contributed and supported this initiative.',
-  },
-];
+// Newest first: the highest number in src/news comes out on top.
+const news = (await getCollection('news')).sort((a, b) => b.id.localeCompare(a.id));
+const missions = news.filter((item) => !item.data.link);
+const articles = news.filter((item) => item.data.link);
 
 const sponsors = [
   { src: clinicalResearch, name: 'Clinical Research Associates, Inc.', width: 376, height: 64 },
@@ -84,7 +72,7 @@ const sponsors = [
   <section class="hero hero-home">
     <div class="hero-art"><Video id="aYZkVrY2U6g" title="CanHelp Through Healthcare" /></div>
     <div class="hero-text">
-      <h1>Restoring health and self-esteem</h1>
+      <h1>Restoring health and <span class="nowrap">self-esteem</span></h1>
       <p>Founded in 2019 by Dr. Laurie Houston, DDS, CanHelp Through Healthcare delivers essential dental care and healthcare education to underserved communities worldwide.</p>
       <div class="buttons">
         <a class="btn soft" href={url('/contact')}>Contact</a>
@@ -94,7 +82,7 @@ const sponsors = [
     </div>
   </section>
 
-  <section class="values pad">
+  <section class="values pad" data-hearts>
     <ul class="wrap">
       {
         values.map(([name, heart]) => (
@@ -147,16 +135,17 @@ const sponsors = [
         <p>Please contact Dr. Houston. Some missions may be in the works, but not yet reflected on the website.</p>
       </article>
     </div>
+    {
+      articles.length > 0 && (
+        <div class="wrap stack-lg">
+          <h2>In the news</h2>
+          {articles.map((item) => <Postcard {item} />)}
+        </div>
+      )
+    }
     <div class="wrap stack-lg">
       <h2>Recent missions</h2>
-      {
-        recentMissions.map(({ place, text }) => (
-          <article class="card">
-            <h3>{place}</h3>
-            <p set:html={text} />
-          </article>
-        ))
-      }
+      {missions.map((item) => <Postcard {item} />)}
     </div>
     <Carousel class="mission-photos wrap" label="Mission photos" images={photos.mission} width={1000} every={4} />
   </section>
@@ -188,9 +177,12 @@ const sponsors = [
   <section class="pad">
     <div class="wrap taped letter">
       <Tape />
-      <Image src={envelope} alt="An envelope holding a letter from Dr. LouAnn Visconti" width={338} densities={[1, 2]} />
+      <div class="envelope">
+        <Image src={envelope} alt="An envelope holding a letter from Dr. LouAnn Visconti" width={338} densities={[1, 2]} />
+        <Image class="note" src={envelope} alt="" width={338} densities={[1, 2]} />
+      </div>
       <div>
-        <blockquote>"I will carry with me and cherish a feeling that I was a part of something much bigger than all of us!"</blockquote>
+        <blockquote>“I will carry with me and cherish a feeling that I was a part of something much bigger than all of us!”</blockquote>
         <p>—Dr. LouAnn Visconti</p>
         <a class="pill" href={url('/files/testimonial-louann-visconti.jpg')} target="_blank">Read testimonial</a>
       </div>
