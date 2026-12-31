@@ -5,7 +5,6 @@ import Tape from '../components/Tape.astro';
 import Photo from '../components/Photo.astro';
 import Collage from '../components/Collage.astro';
 import { Image } from 'astro:assets';
-import { url } from '../site';
 import earth from '../assets/img/treat-the-earth.png';
 import children from '../assets/img/school-children.png';
 import talk from '../assets/img/sustainability-talk.png';
@@ -114,20 +113,6 @@ import toothbrushes from '../assets/img/bamboo-toothbrushes.jpg';
         <li>Advocate for greener solutions</li>
       </ul>
     </div>
-  </section>
-
-  <section class="pad stack-lg center">
-    <h2>Coming soon</h2>
-    <ul class="wrap tiles articles">
-      {
-        ['Article 1', 'Article 2', 'Article 3'].map((article) => (
-          <li>
-            <h3>{article}</h3>
-            <a class="btn" href={url('/')}>Read more</a>
-          </li>
-        ))
-      }
-    </ul>
   </section>
 
   <section class="pad mint">

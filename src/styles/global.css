@@ -1577,7 +1577,6 @@ blockquote {
   .objectives .tiles li {
     min-height: 0;
   }
-  .articles li,
   .reflections li {
     padding: 24px;
   }
