@@ -34,6 +34,10 @@ import purple from '../assets/img/value-heart-purple.png';
       ).finished.finally(() => heart.remove());
     });
   };
+  document.addEventListener('hearts', (event) => {
+    const { x, y } = (event as CustomEvent<{ x: number; y: number }>).detail;
+    release(x, y);
+  });
   document.addEventListener('pointerdown', (event) => {
     if (event.button || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if ((event.target as Element).closest('[data-hearts]')) release(event.clientX, event.clientY);

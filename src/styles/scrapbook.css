@@ -626,15 +626,112 @@ html:has(dialog[open]) {
 }
 
 /* Piggy bank */
-.piggy {
-  isolation: isolate;
+.gratitude .btn {
+  align-self: flex-start;
+  margin-top: 8px;
 }
-.piggy .bank {
-  transform-origin: 50% 90%;
-  transition: rotate 500ms var(--settle);
+.pig-says {
+  color: var(--heading);
+  font: 400 20px/28px Quando, serif;
 }
-.piggy .bank:active {
-  rotate: 4deg;
+.coins {
+  position: absolute;
+  top: 356px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.coins li:nth-child(1) {
+  translate: 0 -14px;
+}
+.coins li:nth-child(2) {
+  translate: 0 12px;
+}
+.coins li:nth-child(4) {
+  translate: 0 18px;
+}
+.coins li:nth-child(5) {
+  translate: 0 2px;
+}
+.coins button {
+  display: block;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+.coins img {
+  display: block;
+  width: 60px;
+  border-radius: 50%;
+  box-shadow: 0 3px 4px rgb(70 10 40 / 0.35);
+  transition:
+    translate 350ms var(--settle),
+    scale 250ms var(--settle),
+    box-shadow 250ms var(--out);
+}
+.coins button:disabled {
+  visibility: hidden;
+}
+.coins .held {
+  position: relative;
+  z-index: 2;
+  cursor: grabbing;
+}
+.coins .held img {
+  scale: 1.1;
+  box-shadow: 0 12px 14px rgb(70 10 40 / 0.3);
+  transition: scale 250ms var(--settle);
+}
+.piggy :focus-visible {
+  outline-color: #fff;
+}
+.flyer {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+}
+.tip {
+  position: absolute;
+  top: 366px;
+  left: 50%;
+  background: #fff;
+  color: var(--heading);
+  translate: -50%;
+}
+.tip[hidden] {
+  display: none;
+}
+@media (max-width: 1199.98px) {
+  /* Room for two lines, so the pig stays put when the words change. */
+  .pig-says {
+    min-height: 56px;
+  }
+  .coins {
+    top: 312px;
+    gap: 8px;
+  }
+  .coins img {
+    width: 52px;
+  }
+  .tip {
+    top: 318px;
+  }
+}
+@media (max-width: 809.98px) {
+  .gratitude .btn {
+    align-self: center;
+  }
+  .coins {
+    top: 262px;
+  }
+  .tip {
+    top: 264px;
+  }
+}
+.hero-donate .small a {
+  text-decoration: underline;
 }
 
 /* Gallery */
@@ -769,6 +866,14 @@ button {
   }
   .letter:hover .note {
     translate: 0 -5%;
+  }
+  .coins button:not(.held):hover img {
+    translate: 0 -6px;
+    box-shadow: 0 10px 12px rgb(70 10 40 / 0.3);
+  }
+  .tip:hover {
+    background: var(--pink-soft);
+    color: var(--heading);
   }
   .keepsakes img:not(.held):hover {
     scale: 1.03;

@@ -931,25 +931,97 @@ main:focus {
 }
 .piggy {
   position: relative;
-  height: 315px;
-}
-.piggy img {
-  position: absolute;
-  max-width: none;
+  height: 480px;
 }
 .piggy .washi {
-  top: 33px;
+  position: absolute;
+  top: 130px;
   left: -12px;
   width: calc(100% + 168px);
+  max-width: none;
   transform: rotate(10deg);
 }
-.piggy .bank {
-  top: -16px;
-  left: calc(50% - 122px);
-  width: 243.7px;
-  height: 222px;
-  object-fit: contain;
+.pig {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 170px);
+  width: 340px;
+  aspect-ratio: 1387 / 1262;
   transform: rotate(3deg);
+  transform-origin: 50% 90%;
+}
+.pig > img,
+.inside {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.front {
+  clip-path: polygon(
+    19.0% 57.7%,
+    46.1% 10.3%,
+    72.8% 10.3%,
+    72.8% 15.8%,
+    67.1% 14.6%,
+    59.8% 14.1%,
+    53.4% 14.4%,
+    46.1% 15.7%,
+    46.1% 10.3%,
+    19.0% 57.7%,
+    19.8% 55.9%,
+    22.4% 54.5%,
+    26.0% 54.8%,
+    29.2% 56.1%,
+    31.0% 54.7%,
+    33.5% 55.9%,
+    37.5% 54.7%,
+    41.1% 52.1%,
+    45.1% 51.0%,
+    48.3% 51.3%,
+    52.6% 47.9%,
+    56.6% 45.8%,
+    58.2% 46.8%,
+    58.3% 48.7%,
+    60.7% 49.0%,
+    62.7% 48.7%,
+    64.5% 49.5%,
+    65.0% 50.7%,
+    65.0% 53.5%,
+    65.8% 53.1%,
+    65.8% 51.0%,
+    71.4% 52.1%,
+    81.8% 55.9%,
+    81.8% 59.0%,
+    82.6% 60.4%,
+    84.4% 59.0%,
+    86.9% 56.3%,
+    89.8% 54.7%,
+    91.6% 55.9%,
+    91.9% 57.8%,
+    93.2% 59.8%,
+    93.0% 68.9%,
+    88.0% 77.7%,
+    81.5% 81.6%,
+    45.4% 82.4%,
+    27.4% 77.7%,
+    20.9% 70.5%,
+    19.0% 57.7%
+  );
+}
+.slot {
+  position: absolute;
+  top: 11.8%;
+  left: 50.5%;
+  width: 18.6%;
+  height: 1.5%;
+  border-radius: 50%;
+  background: rgb(40 66 84 / 0.75);
+}
+.inside img {
+  position: absolute;
+  width: 17.6%;
+  margin: -8.8% 0 0 -8.8%;
 }
 
 /* Gallery */
@@ -1378,14 +1450,17 @@ main:focus {
   .gratitude .stack {
     padding-left: 32px;
   }
-  .piggy .washi {
-    top: 125px;
-    left: -15px;
-    width: calc(100% + 199px);
+  .piggy {
+    height: 420px;
   }
-  .piggy .bank {
-    top: 22px;
-    left: calc(50% - 142px);
+  .piggy .washi {
+    top: 110px;
+    left: -15px;
+    width: 640px;
+  }
+  .pig {
+    left: calc(50% - 150px);
+    width: 300px;
   }
 
   .gallery {
@@ -1642,16 +1717,17 @@ main:focus {
   .gratitude .stack {
     padding: 0;
   }
-  .piggy .washi {
-    top: 92px;
-    left: -18px;
-    width: 554px;
+  .piggy {
+    height: 370px;
   }
-  .piggy .bank {
-    top: 8px;
-    left: calc(50% - 84px);
-    width: 168px;
-    height: 153px;
+  .piggy .washi {
+    top: 108px;
+    left: -18px;
+    width: 600px;
+  }
+  .pig {
+    left: calc(50% - 130px);
+    width: 260px;
   }
 
   .gallery {

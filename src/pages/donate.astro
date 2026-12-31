@@ -2,11 +2,16 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import { Image } from 'astro:assets';
-import { canadaHelps } from '../site';
+import { canadaHelps, url } from '../site';
 import hero from '../assets/img/donate-hero.jpg';
 import logo from '../assets/img/canadahelps.png';
 import washi from '../assets/img/washi-paper.png';
 import piggy from '../assets/img/piggy-bank.png';
+import portrait from '../assets/img/coin-portrait.png';
+import gold from '../assets/img/coin-gold.png';
+
+// Both coins are cut out of the piggy bank picture.
+const coins = [gold, portrait, gold, portrait, gold];
 ---
 
 <Base path="/donate" closing={false}>
@@ -26,7 +31,7 @@ import piggy from '../assets/img/piggy-bank.png';
           <div><dt>Business no.</dt><dd>759986672RR0001</dd></div>
         </dl>
       </div>
-      <p class="faint small">The CanadaHelps platform charges a processing fee for each transaction. 3.75% on each one-time donation and 3.5% on monthly donations.<br />Other donation payment options, like cheques and e-transfers, are available. Please do not hesitate to contact us if you have any questions.</p>
+      <p class="faint small">The CanadaHelps platform charges a processing fee for each transaction. 3.75% on each one-time donation and 3.5% on monthly donations.<br />Other donation payment options, like cheques and e-transfers, are available. Please do not hesitate to <a href={url('/contact?inquiry=donor')}>contact us</a> if you have any questions.</p>
     </div>
   </section>
 
@@ -37,10 +42,175 @@ import piggy from '../assets/img/piggy-bank.png';
         <p>Every contribution matters and is appreciated.</p>
         <p>Thank you, sincerely,<br />The CanHelp Through Healthcare Team and Board</p>
       </div>
+      <a class="btn" data-hearts href={canadaHelps} target="_blank">Donate at CanadaHelps.org</a>
+      <p class="pig-says" role="status">These coins are just for fun. Pop one in the pig!</p>
     </div>
-    <div class="piggy" data-hearts>
+    <div class="piggy">
       <Image class="washi" src={washi} alt="" width={836} densities={[1, 2]} />
-      <Image class="bank" src={piggy} alt="A glass piggy bank full of coins" width={244} densities={[1, 2]} />
+      <div class="pig">
+        <Image src={piggy} alt="A glass piggy bank full of coins" width={340} densities={[1, 2]} />
+        <span class="slot"></span>
+        <div class="inside"></div>
+        {/* The same picture again, cut down to the coins and the rim, so new coins land behind them. */}
+        <Image class="front" src={piggy} alt="" width={340} densities={[1, 2]} />
+      </div>
+      <ul class="coins">
+        {
+          coins.map((src, i) => (
+            <li>
+              <button type="button" aria-label={`Put coin ${i + 1} of ${coins.length} in the piggy bank`}>
+                <Image {src} alt="" width={62} densities={[1, 2, 3]} draggable="false" />
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+      <button class="pill tip" type="button" hidden>Tip them out</button>
     </div>
   </section>
 </Base>
+
+<script>
+  const pig = document.querySelector<HTMLElement>('.pig')!;
+  const slot = pig.querySelector<HTMLElement>('.slot')!;
+  const inside = pig.querySelector<HTMLElement>('.inside')!;
+  const coins = [...document.querySelectorAll<HTMLButtonElement>('.coins button')];
+  const tip = document.querySelector<HTMLButtonElement>('.tip')!;
+  const says = document.querySelector<HTMLElement>('.pig-says')!;
+  const hello = says.textContent!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Where each coin comes to rest, in percent of the picture: across, down, and how far it leans.
+  const rests = [[41, 50, -14], [71, 50, 18], [53, 44, 8], [30, 51, -24], [83, 53, 30]];
+  const middle = (box: DOMRect) => ({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
+  const left = () => coins.filter((coin) => !coin.disabled);
+
+  const wobble = () =>
+    pig.animate({ rotate: ['0deg', '-4deg', '3deg', '-1.5deg', '0deg'] }, { duration: 520, easing: 'ease-out' });
+  const hop = () =>
+    pig.animate({ translate: ['0 0', '0 -28px', '0 0', '0 -12px', '0 0'], rotate: ['0deg', '-5deg', '0deg', '3deg', '0deg'] }, { duration: 800, easing: 'ease-in-out' });
+
+  const feed = async (coin: HTMLButtonElement) => {
+    if (coin.disabled) return;
+    const focused = document.activeElement === coin;
+    const picture = coin.querySelector('img')!;
+    const from = middle(picture.getBoundingClientRect());
+    const size = picture.offsetWidth;
+    const [x, y, lean] = rests[pig.dataset.fed ? Number(pig.dataset.fed) : 0];
+    pig.dataset.fed = String(coins.length - left().length + 1);
+    picture.style.translate = '';
+    coin.disabled = true;
+    const last = !left().length;
+    if (focused && !last) left()[0].focus();
+
+    if (!calm.matches) {
+      const to = middle(slot.getBoundingClientRect());
+      const flyer = picture.cloneNode() as HTMLImageElement;
+      flyer.className = 'flyer';
+      flyer.style.cssText = `left:${from.x}px;top:${from.y}px;width:${size}px`;
+      document.body.append(flyer);
+      const across = to.x - from.x;
+      const down = to.y - size / 2 - from.y;
+      const above = Math.min(down, 0) - 40;
+      // Up in an arc, then a short pause over the slot.
+      const time = { duration: 520, fill: 'forwards' } as const;
+      flyer.animate({ translate: [`-50% -50%`, `calc(-50% + ${across}px) -50%`] }, { ...time, easing: 'ease-out' });
+      await flyer.animate(
+        { transform: ['translateY(0) rotate(0)', `translateY(${above}px) rotate(200deg)`, `translateY(${down}px) rotate(360deg)`], easing: ['ease-out', 'ease-in'], offset: [0, 0.65, 1] },
+        time,
+      ).finished;
+      flyer.remove();
+    }
+
+    const dropped = picture.cloneNode() as HTMLImageElement;
+    dropped.style.cssText = `left:${x}%;top:${y}%;rotate:${lean}deg`;
+    inside.append(dropped);
+    if (!calm.matches) {
+      const box = inside.getBoundingClientRect();
+      const start = `${((59.8 - x) / 100) * inside.offsetWidth}px ${((3 - y) / 100) * inside.offsetHeight}px`;
+      await dropped.animate(
+        [
+          { translate: start, rotate: '0deg', easing: 'cubic-bezier(0.5, 0, 1, 0.6)' },
+          { translate: '0 0', offset: 0.7, easing: 'ease-out' },
+          { translate: `0 ${-box.height * 0.035}px`, offset: 0.85, easing: 'ease-in' },
+          { translate: '0 0', rotate: `${lean}deg` },
+        ],
+        { duration: 520 },
+      ).finished;
+    }
+
+    if (inside.childElementCount < coins.length) {
+      says.textContent = `Clink! ${coins.length - inside.childElementCount} to go.`;
+      if (!calm.matches) wobble();
+      return;
+    }
+    says.textContent = 'One happy pig! The button above is for real gifts.';
+    tip.hidden = false;
+    if (document.activeElement === coin || document.activeElement === document.body) tip.focus({ preventScroll: true });
+    if (calm.matches) return;
+    hop();
+    document.dispatchEvent(new CustomEvent('hearts', { detail: middle(slot.getBoundingClientRect()) }));
+  };
+
+  coins.forEach((coin) => {
+    const picture = coin.querySelector('img')!;
+    let start: { x: number; y: number } | null = null;
+    let dragged = false;
+    coin.addEventListener('pointerdown', (event) => {
+      if (event.button) return;
+      start = { x: event.clientX, y: event.clientY };
+      dragged = false;
+      coin.setPointerCapture(event.pointerId);
+    });
+    coin.addEventListener('pointermove', (event) => {
+      if (!start) return;
+      const x = event.clientX - start.x;
+      const y = event.clientY - start.y;
+      dragged ||= Math.hypot(x, y) > 6;
+      if (!dragged) return;
+      coin.classList.add('held');
+      picture.style.translate = `${x}px ${y}px`;
+    });
+    const release = (event: PointerEvent) => {
+      if (!start) return;
+      start = null;
+      coin.classList.remove('held');
+      const box = pig.getBoundingClientRect();
+      const over = event.clientX > box.left && event.clientX < box.right && event.clientY > box.top - 60 && event.clientY < box.bottom;
+      if (dragged && over && event.type === 'pointerup') feed(coin);
+      else picture.style.translate = '';
+    };
+    coin.addEventListener('pointerup', release);
+    coin.addEventListener('pointercancel', release);
+    // A press or the keyboard does the same as dragging it there.
+    coin.addEventListener('click', () => {
+      if (!dragged) feed(coin);
+      dragged = false;
+    });
+  });
+
+  tip.addEventListener('click', () => {
+    const from = middle(slot.getBoundingClientRect());
+    inside.replaceChildren();
+    delete pig.dataset.fed;
+    tip.hidden = true;
+    says.textContent = hello;
+    coins.forEach((coin, i) => {
+      coin.disabled = false;
+      if (calm.matches) return;
+      const picture = coin.querySelector('img')!;
+      const home = middle(picture.getBoundingClientRect());
+      picture.animate(
+        [
+          { translate: `${from.x - home.x}px ${from.y - home.y}px`, rotate: '-220deg', easing: 'cubic-bezier(0.4, 0, 0.9, 0.6)' },
+          { translate: '0 0', rotate: '0deg', offset: 0.75, easing: 'ease-out' },
+          { translate: '0 -10px', offset: 0.88, easing: 'ease-in' },
+          { translate: '0 0' },
+        ],
+        { duration: 620, delay: i * 60, fill: 'backwards' },
+      );
+    });
+    if (!calm.matches) pig.animate({ rotate: ['0deg', '-16deg', '-12deg', '0deg'] }, { duration: 800, easing: 'ease-in-out' });
+    coins[0].focus({ preventScroll: true });
+  });
+</script>
